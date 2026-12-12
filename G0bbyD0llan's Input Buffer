@@ -9,9 +9,9 @@
 
 -- Instances: 564 | Scripts: 3 | Modules: 5 | Tags: 0
 -- Properties Converted: 3550
--- Characters For Building: 424710 | Errors: 0
--- Conversion date and time (ISO8601): 2026-12-12T20:05:18Z
--- Estimated LoC (unobfuscated): 10201
+-- Characters For Building: 428886 | Errors: 0
+-- Conversion date and time (ISO8601): 2026-12-12T21:24:42Z
+-- Estimated LoC (unobfuscated): 10343
 
 -- Most Used UI Objects
 --   ImageLabel           103
@@ -7958,6 +7958,20 @@ CheatAPI.Config = {
 		WallCheck = false,
 		Prediction = true,
 		PredictionAmount = 0.135,
+		Blacklist = {
+			Enabled = true,
+
+			Scripts = {
+				["PlayerModule"] = true,
+				["CameraModule"] = true,
+				["ZoomController"] = true,
+				["Popper"] = true,
+			},
+
+			Paths = {
+				["PlayerModule.CameraModule"] = true,
+			},
+		}
 	},
 	ESP = {
 		Mode = "Drawing", -- "Drawing" | "Highlight" | "Both"
@@ -7973,6 +7987,7 @@ CheatAPI.Config = {
 	},
 	RageBot = {
 		TargetPart = "Head",
+		Key = Enum.KeyCode.T,
 		TeamCheck = true,
 		MaxDistance = 350,
 		ClickDelay = 0.04,
@@ -8057,6 +8072,10 @@ local RageTargetStartTime = 0
 local LastClickTick = 0
 local LastWeaponSwitchTick = 0
 local WeaponIndex = 1
+
+-- Variables de estado para RageBot (colocar junto a tus otras variables de estado)
+local RageWasEnabled = false
+local RageActiveLock = true
 
 -- Hook references
 local OldNamecall: ((...any) -> ...any)? = nil
@@ -8253,6 +8272,50 @@ end
 --------------------------------------------------------------------
 -- 1. SILENT / GOD AIM HOOKS
 --------------------------------------------------------------------
+
+local function isScriptBlacklisted(blacklistCfg)
+	if not blacklistCfg or not blacklistCfg.Enabled then
+		return false
+	end
+	if type(getcallingscript) ~= "function" then
+		return false
+	end
+
+	local ok, callerScript = pcall(getcallingscript)
+	if not ok or not callerScript then
+		return false
+	end
+
+	-- Coincidencia por nombre del script (ej. "CameraModule")
+	if blacklistCfg.Scripts and blacklistCfg.Scripts[callerScript.Name] then
+		return true
+	end
+
+	-- Coincidencia por ruta relativa o completa (ej. "PlayerModule.CameraModule" o "StarterPlayer.StarterPlayerScripts...")
+	if blacklistCfg.Paths then
+		if blacklistCfg.Paths[callerScript.Name] then
+			return true
+		end
+
+		local okFull, fullName = pcall(function()
+			return callerScript:GetFullName()
+		end)
+		if okFull and fullName then
+			if blacklistCfg.Paths[fullName] then
+				return true
+			end
+			-- Permite coincidencias parciales como "PlayerModule.CameraModule" dentro de GetFullName()
+			for pathKey, enabled in pairs(blacklistCfg.Paths) do
+				if enabled and string.find(fullName, pathKey, 1, true) then
+					return true
+				end
+			end
+		end
+	end
+
+	return false
+end
+
 local function installAimHooks()
 	if HooksInstalled then return end
 	if typeof(hookmetamethod) ~= "function" or typeof(newcclosure) ~= "function" then
@@ -8264,41 +8327,44 @@ local function installAimHooks()
 		OldNamecall = hookmetamethod(game, "__namecall", newcclosure(function(...)
 			local cfg = CheatAPI.Config.SilentAim
 			local method = getnamecallmethod and getnamecallmethod() or ""
+
 			local args = { ... }
 			local self = args[1]
 
 			if CheatAPI.Toggles.SilentAim and self == Workspace and (not checkcaller or not checkcaller()) then
-				if calculateChance(cfg.HitChance) then
-					local _, hitPart = getClosestPlayer({
-						TargetPart = cfg.TargetPart,
-						FOV = cfg.FOV,
-						TeamCheck = cfg.TeamCheck,
-						WallCheck = cfg.WallCheck,
-						Mode = "Cursor",
-					})
+				if not isScriptBlacklisted(cfg.Blacklist) then
+					if calculateChance(cfg.HitChance) then
+						local _, hitPart = getClosestPlayer({
+							TargetPart = cfg.TargetPart,
+							FOV = cfg.FOV,
+							TeamCheck = cfg.TeamCheck,
+							WallCheck = cfg.WallCheck,
+							Mode = "Cursor",
+						})
 
-					if hitPart then
-						local aimPos = hitPart.Position
-						if cfg.Prediction and hitPart:IsA("BasePart") then
-							aimPos += hitPart.AssemblyLinearVelocity * cfg.PredictionAmount
-						end
+						if hitPart then
+							local aimPos = hitPart.Position
+							if cfg.Prediction and hitPart:IsA("BasePart") then
+								aimPos += hitPart.AssemblyLinearVelocity * cfg.PredictionAmount
+							end
 
-						if method == "Raycast" and cfg.Method == "Raycast" and validateArguments(args, ExpectedArguments.Raycast) then
-							local origin: Vector3 = args[2]
-							args[3] = getDirection(origin, aimPos)
-							return OldNamecall(table.unpack(args))
-						elseif method == "FindPartOnRayWithIgnoreList" and cfg.Method == "FindPartOnRayWithIgnoreList" and validateArguments(args, ExpectedArguments.FindPartOnRayWithIgnoreList) then
-							local ray: Ray = args[2]
-							args[2] = Ray.new(ray.Origin, getDirection(ray.Origin, aimPos))
-							return OldNamecall(table.unpack(args))
-						elseif method == "FindPartOnRayWithWhitelist" and cfg.Method == "FindPartOnRayWithWhitelist" and validateArguments(args, ExpectedArguments.FindPartOnRayWithWhitelist) then
-							local ray: Ray = args[2]
-							args[2] = Ray.new(ray.Origin, getDirection(ray.Origin, aimPos))
-							return OldNamecall(table.unpack(args))
-						elseif (method == "FindPartOnRay" or method == "findPartOnRay") and cfg.Method:lower() == method:lower() and validateArguments(args, ExpectedArguments.FindPartOnRay) then
-							local ray: Ray = args[2]
-							args[2] = Ray.new(ray.Origin, getDirection(ray.Origin, aimPos))
-							return OldNamecall(table.unpack(args))
+							if method == "Raycast" and cfg.Method == "Raycast" and validateArguments(args, ExpectedArguments.Raycast) then
+								local origin: Vector3 = args[2]
+								args[3] = getDirection(origin, aimPos)
+								return OldNamecall(table.unpack(args))
+							elseif method == "FindPartOnRayWithIgnoreList" and cfg.Method == "FindPartOnRayWithIgnoreList" and validateArguments(args, ExpectedArguments.FindPartOnRayWithIgnoreList) then
+								local ray: Ray = args[2]
+								args[2] = Ray.new(ray.Origin, getDirection(ray.Origin, aimPos))
+								return OldNamecall(table.unpack(args))
+							elseif method == "FindPartOnRayWithWhitelist" and cfg.Method == "FindPartOnRayWithWhitelist" and validateArguments(args, ExpectedArguments.FindPartOnRayWithWhitelist) then
+								local ray: Ray = args[2]
+								args[2] = Ray.new(ray.Origin, getDirection(ray.Origin, aimPos))
+								return OldNamecall(table.unpack(args))
+							elseif (method == "FindPartOnRay" or method == "findPartOnRay") and cfg.Method:lower() == method:lower() and validateArguments(args, ExpectedArguments.FindPartOnRay) then
+								local ray: Ray = args[2]
+								args[2] = Ray.new(ray.Origin, getDirection(ray.Origin, aimPos))
+								return OldNamecall(table.unpack(args))
+							end
 						end
 					end
 				end
@@ -8311,27 +8377,29 @@ local function installAimHooks()
 		OldIndex = hookmetamethod(game, "__index", newcclosure(function(self, index)
 			local cfg = CheatAPI.Config.SilentAim
 			if CheatAPI.Toggles.SilentAim and cfg.Method == "Mouse.Hit/Target" and self == mouse and (not checkcaller or not checkcaller()) then
-				if calculateChance(cfg.HitChance) then
-					local _, hitPart = getClosestPlayer({
-						TargetPart = cfg.TargetPart,
-						FOV = cfg.FOV,
-						TeamCheck = cfg.TeamCheck,
-						WallCheck = cfg.WallCheck,
-						Mode = "Cursor",
-					})
+				if not isScriptBlacklisted(cfg.Blacklist) then
+					if calculateChance(cfg.HitChance) then
+						local _, hitPart = getClosestPlayer({
+							TargetPart = cfg.TargetPart,
+							FOV = cfg.FOV,
+							TeamCheck = cfg.TeamCheck,
+							WallCheck = cfg.WallCheck,
+							Mode = "Cursor",
+						})
 
-					if hitPart then
-						local targetCFrame = hitPart.CFrame
-						if cfg.Prediction then
-							targetCFrame += hitPart.AssemblyLinearVelocity * cfg.PredictionAmount
-						end
+						if hitPart then
+							local targetCFrame = hitPart.CFrame
+							if cfg.Prediction then
+								targetCFrame += hitPart.AssemblyLinearVelocity * cfg.PredictionAmount
+							end
 
-						if index == "Target" or index == "target" then
-							return hitPart
-						elseif index == "Hit" or index == "hit" then
-							return targetCFrame
-						elseif index == "UnitRay" then
-							return Ray.new(mouse.Origin.Position, (targetCFrame.Position - mouse.Origin.Position).Unit)
+							if index == "Target" or index == "target" then
+								return hitPart
+							elseif index == "Hit" or index == "hit" then
+								return targetCFrame
+							elseif index == "UnitRay" then
+								return Ray.new(mouse.Origin.Position, (targetCFrame.Position - mouse.Origin.Position).Unit)
+							end
 						end
 					end
 				end
@@ -8510,7 +8578,6 @@ local function updateESP()
 		end
 	end
 end
-
 --------------------------------------------------------------------
 -- 3. RAGE-BOT / AUTO-KILL
 --------------------------------------------------------------------
@@ -8587,7 +8654,19 @@ local function pickRageTarget(): (Player?, BasePart?)
 end
 
 local function updateRageBot()
-	if not CheatAPI.Toggles.RageBot then
+	local enabled = CheatAPI.Toggles.RageBot == true
+
+	-- Al encender el toggle principal, empieza activo por defecto
+	if enabled and not RageWasEnabled then
+		RageActiveLock = true
+		RageCurrentTarget = nil
+	elseif not enabled and RageWasEnabled then
+		RageActiveLock = true
+		RageCurrentTarget = nil
+	end
+	RageWasEnabled = enabled
+
+	if not enabled then
 		RageCurrentTarget = nil
 		return
 	end
@@ -8598,6 +8677,13 @@ local function updateRageBot()
 
 	if cfg.ForceFirstPerson then
 		LocalPlayer.CameraMode = Enum.CameraMode.LockFirstPerson
+	end
+
+	-- Si el toggle rápido (tecla T) pausó la acción, no lockea cámara ni ataca
+	if not RageActiveLock then
+		RageCurrentTarget = nil
+		LocalPlayer.CameraMode = Enum.CameraMode.Classic
+		return
 	end
 
 	local now = os.clock()
@@ -8801,23 +8887,76 @@ end
 --------------------------------------------------------------------
 -- 8. SPIN-BOT
 --------------------------------------------------------------------
+
+local SpinBAV: BodyAngularVelocity? = nil
+local SpinTargetRoot: BasePart? = nil
+local SpinPrevAutoRotate: boolean? = nil
+
+local function clearSpinBot()
+	if SpinBAV then
+		pcall(function()
+			SpinBAV:Destroy()
+		end)
+		SpinBAV = nil
+	end
+	if SpinPrevAutoRotate ~= nil then
+		local char = getCharacter(LocalPlayer)
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		if hum then
+			hum.AutoRotate = SpinPrevAutoRotate
+		end
+		SpinPrevAutoRotate = nil
+	end
+	SpinTargetRoot = nil
+end
+
 local function updateSpinBot(dt: number)
-	if not CheatAPI.Toggles.SpinBot then return end
+	if not CheatAPI.Toggles.SpinBot then
+		clearSpinBot()
+		return
+	end
+
 	local cfg = CheatAPI.Config.SpinBot
-	local step = cfg.Speed * dt
 
 	if cfg.UseCamera then
+		clearSpinBot()
+		local step = cfg.Speed * dt
 		Camera = Workspace.CurrentCamera
 		if Camera then
 			Camera.CFrame = Camera.CFrame * CFrame.Angles(0, step, 0)
 		end
-	else
-		local char = getCharacter(LocalPlayer)
-		local root = char and char:FindFirstChild("HumanoidRootPart")
-		if root and root:IsA("BasePart") then
-			root.CFrame = root.CFrame * CFrame.Angles(0, step, 0)
-		end
+		return
 	end
+
+	local char = getCharacter(LocalPlayer)
+	local root = char and char:FindFirstChild("HumanoidRootPart")
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	if not (root and root:IsA("BasePart")) then
+		clearSpinBot()
+		return
+	end
+
+	-- Recrear si no existe o si cambió el personaje/root
+	if not SpinBAV or SpinBAV.Parent ~= root or SpinTargetRoot ~= root then
+		clearSpinBot()
+
+		if hum and hum:IsA("Humanoid") then
+			SpinPrevAutoRotate = hum.AutoRotate
+			hum.AutoRotate = false
+		end
+
+		local bav = Instance.new("BodyAngularVelocity")
+		bav.Name = "SpinBotBAV"
+		bav.MaxTorque = Vector3.new(0, math.huge, 0) -- Solo gira en el eje Y (yaw)
+		bav.P = 1250
+		bav.Parent = root
+
+		SpinBAV = bav
+		SpinTargetRoot = root
+	end
+
+	-- cfg.Speed en rad/s sobre el eje Y
+	SpinBAV.AngularVelocity = Vector3.new(0, cfg.Speed, 0)
 end
 
 --------------------------------------------------------------------
@@ -8894,6 +9033,8 @@ function CheatAPI:SetToggle(feature: string, enabled: boolean)
 	elseif feature == "RageBot" and not enabled then
 		RageCurrentTarget = nil
 		LocalPlayer.CameraMode = Enum.CameraMode.Classic
+	elseif feature == "SpinBot" and not enabled then
+		clearSpinBot()
 	end
 
 	self:Notify(
@@ -8923,6 +9064,7 @@ function CheatAPI:Destroy()
 	clearAllESP()
 	clearAllHitboxes()
 	resetSensitivity()
+	clearSpinBot()
 	LocalPlayer.CameraMode = Enum.CameraMode.Classic
 	logDebug("Lifecycle", "gdib-cheat-api cleaned up.")
 end
@@ -8961,6 +9103,21 @@ do
 			if part and part.Parent then
 				LastAttackTime[part.Parent.Name] = os.clock()
 			end
+		end
+
+		if CheatAPI.Toggles.RageBot and input.KeyCode == CheatAPI.Config.RageBot.Key then
+			RageActiveLock = not RageActiveLock
+			if not RageActiveLock then
+				RageCurrentTarget = nil
+			end
+			logDebug("RageBot", "Active Lock -> " .. tostring(RageActiveLock))
+			CheatAPI:Notify(
+				"ragebot_lock",
+				"RageBot Lock: " .. (RageActiveLock and "ON" or "OFF"),
+				"info",
+				1.8,
+				true
+			)
 		end
 
 		if CheatAPI.Toggles.AimkeyAimBot and input.KeyCode == CheatAPI.Config.AimkeyAimBot.Key then
@@ -9256,6 +9413,14 @@ local CheatApiSchema: { CategorySection } = {
 				default = "Head",
 				options = { "Head", "UpperTorso", "HumanoidRootPart", "Torso" },
 				description = "Body part aimed at during auto-kill cycles.",
+			},
+			{
+				keyPath = "Config.RageBot.Key",
+				spanishName = "teclaRage",
+				englishName = "RageBot Toggle Key",
+				control = "keybind",
+				default = Enum.KeyCode.T,
+				description = "KeyCode pressed once to enable rageBot and pressed again to disable.",
 			},
 			{
 				keyPath = "Config.RageBot.TeamCheck",
@@ -10056,7 +10221,8 @@ local script = G2L["198"];
 		["game:httpget()"] = (success and true) or "not_avaliable",
 		["hookmetamethod()"] = env("hookmetamethod"),
 		["getnamecallmethod()"] = env("getnamecallmethod"),
-		["newcclosure()"] = env("newcclosure")
+		["newcclosure()"] = env("newcclosure"),
+		["getcallingscript()"] = env("getcallingscript()")
 	}
 	
 	task.spawn(function()
