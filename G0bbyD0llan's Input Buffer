@@ -2,16 +2,16 @@
  d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
 88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
 88      88    88    88            odD'      88      88    88 88ooo88 
-88  ooo 88    88    88          .88'        88      88    88 88~~~88 
+88  ooo 88    88    88          .88'        88      88    88 88~~~88  Modified By @G0bbyD0llan1
 88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
  Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
 ]=]
 
 -- Instances: 562 | Scripts: 3 | Modules: 5 | Tags: 0
--- Properties Converted: 3547
--- Characters For Building: 424472 | Errors: 0
--- Conversion date and time (ISO8601): 2026-12-12T16:24:38Z
--- Estimated LoC (unobfuscated): 10196
+-- Properties Converted: 3546
+-- Characters For Building: 469216 | Errors: 0
+-- Conversion date and time (ISO8601): 2026-12-12T18:28:20Z
+-- Estimated LoC (unobfuscated): 11358
 
 -- Most Used UI Objects
 --   ImageLabel           103
@@ -34,6 +34,36 @@
 
 local G2L = {};
 
+local CoreGui = game:GetService("CoreGui")
+
+local BuildHint = Instance.new("Hint")
+BuildHint.Name = "G2L_BuildProgress"
+BuildHint.Parent = workspace
+
+local function UpdateBuildHint(Current, Total, Name)
+    if not BuildHint then
+        return
+    end
+
+    BuildHint.Text = string.format(
+        "G2L | Building GUI: %d/%d | %s",
+        Current,
+        Total,
+        Name
+    )
+end
+
+local function FinishBuild()
+    if BuildHint then
+        BuildHint:Destroy()
+        BuildHint = nil
+    end
+end
+
+
+local TotalInstances = 562
+
+local function BuildInstances()
 -- StarterGui.gdib-ui
 G2L["1"] = Instance.new("ScreenGui", game:GetService("CoreGui"));
 G2L["1"]["DisplayOrder"] = 2147483647;
@@ -47,6 +77,10 @@ G2L["1"]:SetAttribute([[.made-by]], [[G0bbyD0llan]]);
 G2L["1"]:SetAttribute([[.skip-intro]], false);
 
 
+
+UpdateBuildHint(1, TotalInstances, [[ScreenGui | gdib-ui]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top
 G2L["2"] = Instance.new("Frame", G2L["1"]);
 G2L["2"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
@@ -57,6 +91,10 @@ G2L["2"]["Position"] = UDim2.new(0, 363, 0, 195);
 G2L["2"]["Size"] = UDim2.new(0, 300, 0, 25);
 G2L["2"]["Visible"] = false;
 
+
+
+UpdateBuildHint(2, TotalInstances, [[Frame | main-top]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-top.ImageLabel
 G2L["3"] = Instance.new("ImageLabel", G2L["2"]);
@@ -72,6 +110,10 @@ G2L["3"]["Rotation"] = 180;
 G2L["3"]["Size"] = UDim2.new(0.98333, 0, 0.98, 0);
 
 
+
+UpdateBuildHint(3, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.ImageLabel.White Fade
 G2L["4"] = Instance.new("Decal", G2L["3"]);
 G2L["4"]["ColorMap"] = [[rbxassetid://10566696606]];
@@ -79,11 +121,19 @@ G2L["4"]["Name"] = [[White Fade]];
 G2L["4"]["Texture"] = [[rbxassetid://10566696606]];
 
 
+
+UpdateBuildHint(4, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.UIStroke
 G2L["5"] = Instance.new("UIStroke", G2L["2"]);
 G2L["5"]["Color"] = Color3.fromRGB(26, 255, 0);
 G2L["5"]["Transparency"] = 0.46;
 
+
+
+UpdateBuildHint(5, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-top.TextLabel
 G2L["6"] = Instance.new("TextLabel", G2L["2"]);
@@ -98,6 +148,10 @@ G2L["6"]["TextColor3"] = Color3.fromRGB(3, 50, 0);
 G2L["6"]["TextSize"] = 11;
 G2L["6"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
+
+
+UpdateBuildHint(6, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-top.TextLabel
 G2L["7"] = Instance.new("TextLabel", G2L["2"]);
@@ -116,6 +170,10 @@ G2L["7"]["TextWrapped"] = true;
 G2L["7"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(7, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.ImageLabel
 G2L["8"] = Instance.new("ImageLabel", G2L["2"]);
 G2L["8"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -129,6 +187,10 @@ G2L["8"]["Position"] = UDim2.new(-0.34333, 0, -0.8, 0);
 G2L["8"]["Size"] = UDim2.new(0, 347, 0, 67);
 
 
+
+UpdateBuildHint(8, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.Frame
 G2L["9"] = Instance.new("Frame", G2L["2"]);
 G2L["9"]["BackgroundColor3"] = Color3.fromRGB(52, 255, 76);
@@ -139,6 +201,10 @@ G2L["9"]["Position"] = UDim2.new(0.67667, 0, 0, 0);
 G2L["9"]["Rotation"] = 4;
 G2L["9"]["Size"] = UDim2.new(0, 4, 0, 25);
 
+
+
+UpdateBuildHint(9, TotalInstances, [[Frame | Frame]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-top.Frame
 G2L["a"] = Instance.new("Frame", G2L["2"]);
@@ -151,6 +217,10 @@ G2L["a"]["Rotation"] = 4;
 G2L["a"]["Size"] = UDim2.new(0, 4, 0, 25);
 
 
+
+UpdateBuildHint(10, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.icon
 G2L["b"] = Instance.new("Frame", G2L["2"]);
 G2L["b"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -162,6 +232,10 @@ G2L["b"]["Position"] = UDim2.new(0.93667, 0, 0.28, 0);
 G2L["b"]["Size"] = UDim2.new(0, 10, 0, 10);
 
 
+
+UpdateBuildHint(11, TotalInstances, [[Frame | icon]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.icon.Frame1
 G2L["c"] = Instance.new("Frame", G2L["b"]);
 G2L["c"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -172,6 +246,10 @@ G2L["c"]["Rotation"] = -25;
 G2L["c"]["Size"] = UDim2.new(0.07, 0, 1, 0);
 G2L["c"]["Visible"] = false;
 
+
+
+UpdateBuildHint(12, TotalInstances, [[Frame | Frame1]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-top.icon.Frame2
 G2L["d"] = Instance.new("Frame", G2L["b"]);
@@ -185,6 +263,10 @@ G2L["d"]["Size"] = UDim2.new(0.07, 0, 1, 0);
 G2L["d"]["Visible"] = false;
 
 
+
+UpdateBuildHint(13, TotalInstances, [[Frame | Frame2]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.icon.Frame3
 G2L["e"] = Instance.new("Frame", G2L["b"]);
 G2L["e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -197,6 +279,10 @@ G2L["e"]["Size"] = UDim2.new(0.07, 0, 1, 0);
 G2L["e"]["Visible"] = false;
 
 
+
+UpdateBuildHint(14, TotalInstances, [[Frame | Frame3]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.icon.Frame4
 G2L["f"] = Instance.new("Frame", G2L["b"]);
 G2L["f"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -207,6 +293,10 @@ G2L["f"]["Rotation"] = 25;
 G2L["f"]["Size"] = UDim2.new(0.07, 0, 1, 0);
 G2L["f"]["Visible"] = false;
 
+
+
+UpdateBuildHint(15, TotalInstances, [[Frame | Frame4]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-top.icon.ImageLabel
 G2L["10"] = Instance.new("ImageLabel", G2L["b"]);
@@ -220,6 +310,10 @@ G2L["10"]["Position"] = UDim2.new(-2.4, 0, -1.7, 0);
 G2L["10"]["Size"] = UDim2.new(5.09, 0, 4.8, 0);
 
 
+
+UpdateBuildHint(16, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.icon.Frame5
 G2L["11"] = Instance.new("Frame", G2L["b"]);
 G2L["11"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -229,6 +323,10 @@ G2L["11"]["Name"] = [[Frame5]];
 G2L["11"]["Rotation"] = 25;
 G2L["11"]["Size"] = UDim2.new(0.07, 0, 1, 0);
 
+
+
+UpdateBuildHint(17, TotalInstances, [[Frame | Frame5]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-top.icon.Frame6
 G2L["12"] = Instance.new("Frame", G2L["b"]);
@@ -241,6 +339,10 @@ G2L["12"]["Rotation"] = -25;
 G2L["12"]["Size"] = UDim2.new(0.07, 0, 1, 0);
 
 
+
+UpdateBuildHint(18, TotalInstances, [[Frame | Frame6]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-top.SaPBoxCheck
 G2L["13"] = Instance.new("Frame", G2L["2"]);
 G2L["13"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -251,6 +353,10 @@ G2L["13"]["Name"] = [[SaPBoxCheck]];
 G2L["13"]["Position"] = UDim2.new(0.897, 0, 0.04, 0);
 G2L["13"]["Size"] = UDim2.new(0, 29, 0, 25);
 
+
+
+UpdateBuildHint(19, TotalInstances, [[Frame | SaPBoxCheck]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-top.ClTdBoxCheck
 G2L["14"] = Instance.new("Frame", G2L["2"]);
@@ -263,6 +369,10 @@ G2L["14"]["Position"] = UDim2.new(0.05956, 0, 0.04, 0);
 G2L["14"]["Size"] = UDim2.new(0, 94, 0, 25);
 
 
+
+UpdateBuildHint(20, TotalInstances, [[Frame | ClTdBoxCheck]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom
 G2L["15"] = Instance.new("Frame", G2L["1"]);
 G2L["15"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
@@ -273,6 +383,10 @@ G2L["15"]["Position"] = UDim2.new(0, 363, 0, 226);
 G2L["15"]["Size"] = UDim2.new(0, 300, 0, 250);
 G2L["15"]["Visible"] = false;
 
+
+
+UpdateBuildHint(21, TotalInstances, [[Frame | main-bottom]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ImageLabel
 G2L["16"] = Instance.new("ImageLabel", G2L["15"]);
@@ -287,6 +401,10 @@ G2L["16"]["Rotation"] = 180;
 G2L["16"]["Size"] = UDim2.new(1, 0, 1, 0);
 
 
+
+UpdateBuildHint(22, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ImageLabel.White Fade
 G2L["17"] = Instance.new("Decal", G2L["16"]);
 G2L["17"]["ColorMap"] = [[rbxassetid://10566696606]];
@@ -294,11 +412,19 @@ G2L["17"]["Name"] = [[White Fade]];
 G2L["17"]["Texture"] = [[rbxassetid://10566696606]];
 
 
+
+UpdateBuildHint(23, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.UIStroke
 G2L["18"] = Instance.new("UIStroke", G2L["15"]);
 G2L["18"]["Color"] = Color3.fromRGB(106, 255, 123);
 G2L["18"]["Transparency"] = 0.46;
 
+
+
+UpdateBuildHint(24, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ImageLabel
 G2L["19"] = Instance.new("ImageLabel", G2L["15"]);
@@ -313,12 +439,20 @@ G2L["19"]["Rotation"] = 180;
 G2L["19"]["Size"] = UDim2.new(1, 0, 0.1, 0);
 
 
+
+UpdateBuildHint(25, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ImageLabel.White Fade
 G2L["1a"] = Instance.new("Decal", G2L["19"]);
 G2L["1a"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1a"]["Name"] = [[White Fade]];
 G2L["1a"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(26, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ImageLabel
 G2L["1b"] = Instance.new("ImageLabel", G2L["15"]);
@@ -333,12 +467,20 @@ G2L["1b"]["Rotation"] = 180;
 G2L["1b"]["Size"] = UDim2.new(1, 0, 0.1, 0);
 
 
+
+UpdateBuildHint(27, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ImageLabel.White Fade
 G2L["1c"] = Instance.new("Decal", G2L["1b"]);
 G2L["1c"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1c"]["Name"] = [[White Fade]];
 G2L["1c"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(28, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ImageLabel
 G2L["1d"] = Instance.new("ImageLabel", G2L["15"]);
@@ -352,12 +494,20 @@ G2L["1d"]["Rotation"] = 180;
 G2L["1d"]["Size"] = UDim2.new(1, 0, 0.028, 0);
 
 
+
+UpdateBuildHint(29, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ImageLabel.White Fade
 G2L["1e"] = Instance.new("Decal", G2L["1d"]);
 G2L["1e"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1e"]["Name"] = [[White Fade]];
 G2L["1e"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(30, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ImageLabel
 G2L["1f"] = Instance.new("ImageLabel", G2L["15"]);
@@ -372,6 +522,10 @@ G2L["1f"]["Position"] = UDim2.new(0.37333, 0, 0.244, 0);
 G2L["1f"]["Size"] = UDim2.new(0, 349, 0, 376);
 
 
+
+UpdateBuildHint(31, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ImageLabel
 G2L["20"] = Instance.new("ImageLabel", G2L["15"]);
 G2L["20"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -384,6 +538,10 @@ G2L["20"]["ImageTransparency"] = 0.77;
 G2L["20"]["Position"] = UDim2.new(-0.53333, 0, 0.244, 0);
 G2L["20"]["Size"] = UDim2.new(0, 349, 0, 376);
 
+
+
+UpdateBuildHint(32, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ImageLabel
 G2L["21"] = Instance.new("ImageLabel", G2L["15"]);
@@ -398,6 +556,10 @@ G2L["21"]["Position"] = UDim2.new(-0.84667, 0, 0.244, 0);
 G2L["21"]["Size"] = UDim2.new(0, 822, 0, 376);
 
 
+
+UpdateBuildHint(33, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.tabs
 G2L["22"] = Instance.new("Frame", G2L["15"]);
 G2L["22"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -408,12 +570,20 @@ G2L["22"]["Name"] = [[tabs]];
 G2L["22"]["Size"] = UDim2.new(0, 300, 0, 25);
 
 
+
+UpdateBuildHint(34, TotalInstances, [[Frame | tabs]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.tabs.UIListLayout
 G2L["23"] = Instance.new("UIListLayout", G2L["22"]);
 G2L["23"]["FillDirection"] = Enum.FillDirection.Horizontal;
 G2L["23"]["HorizontalFlex"] = Enum.UIFlexAlignment.Fill;
 G2L["23"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
 
+
+
+UpdateBuildHint(35, TotalInstances, [[UIListLayout | UIListLayout]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.tabs.ai-config
 G2L["24"] = Instance.new("TextButton", G2L["22"]);
@@ -430,13 +600,21 @@ G2L["24"]["TextSize"] = 14;
 G2L["24"]["TextWrapped"] = true;
 -- Attributes
 G2L["24"]:SetAttribute([[OriginalText]], [[ai-config]]);
--- G2L["24"]:SetAttribute([[LinkedTo]], );
+G2L["24"]:SetAttribute([[LinkedTo]], InstanceHandle.new(G2L["2c"]));
 
+
+
+UpdateBuildHint(36, TotalInstances, [[TextButton | ai-config]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.tabs.ai-config.UIStroke
 G2L["25"] = Instance.new("UIStroke", G2L["24"]);
 
 
+
+
+UpdateBuildHint(37, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.tabs.op-misc
 G2L["26"] = Instance.new("TextButton", G2L["22"]);
@@ -453,13 +631,21 @@ G2L["26"]["TextSize"] = 14;
 G2L["26"]["TextWrapped"] = true;
 -- Attributes
 G2L["26"]:SetAttribute([[OriginalText]], [[op-misc]]);
--- G2L["26"]:SetAttribute([[LinkedTo]], );
+G2L["26"]:SetAttribute([[LinkedTo]], InstanceHandle.new(G2L["91"]));
 
+
+
+UpdateBuildHint(38, TotalInstances, [[TextButton | op-misc]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.tabs.op-misc.UIStroke
 G2L["27"] = Instance.new("UIStroke", G2L["26"]);
 
 
+
+
+UpdateBuildHint(39, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.tabs.ui-settings
 G2L["28"] = Instance.new("TextButton", G2L["22"]);
@@ -478,10 +664,18 @@ G2L["28"]["TextWrapped"] = true;
 G2L["28"]:SetAttribute([[OriginalText]], [[ui-settings]]);
 
 
+
+UpdateBuildHint(40, TotalInstances, [[TextButton | ui-settings]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.tabs.ui-settings.UIStroke
 G2L["29"] = Instance.new("UIStroke", G2L["28"]);
 
 
+
+
+UpdateBuildHint(41, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.tabs.scr-madeby
 G2L["2a"] = Instance.new("TextButton", G2L["22"]);
@@ -500,10 +694,18 @@ G2L["2a"]["TextWrapped"] = true;
 G2L["2a"]:SetAttribute([[OriginalText]], [[scr-madeby]]);
 
 
+
+UpdateBuildHint(42, TotalInstances, [[TextButton | scr-madeby]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.tabs.scr-madeby.UIStroke
 G2L["2b"] = Instance.new("UIStroke", G2L["2a"]);
 
 
+
+
+UpdateBuildHint(43, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame
 G2L["2c"] = Instance.new("ScrollingFrame", G2L["15"]);
@@ -518,6 +720,10 @@ G2L["2c"]["ScrollBarThickness"] = 0;
 G2L["2c"]["Size"] = UDim2.new(0, 298, 0, 233);
 
 
+
+UpdateBuildHint(44, TotalInstances, [[ScrollingFrame | ScrollingFrame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1
 G2L["2d"] = Instance.new("Frame", G2L["2c"]);
 G2L["2d"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -530,6 +736,10 @@ G2L["2d"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["2d"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(45, TotalInstances, [[Frame | jeje1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.UIGradient
 G2L["2e"] = Instance.new("UIGradient", G2L["2d"]);
 G2L["2e"]["Offset"] = Vector2.new(0, 0.7);
@@ -537,11 +747,19 @@ G2L["2e"]["Rotation"] = 70;
 G2L["2e"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(46, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.UIStroke
 G2L["2f"] = Instance.new("UIStroke", G2L["2d"]);
 G2L["2f"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["2f"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(47, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.TextLabel
 G2L["30"] = Instance.new("TextLabel", G2L["2d"]);
@@ -561,6 +779,10 @@ G2L["30"]["TextWrapped"] = true;
 G2L["30"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(48, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.toggle
 G2L["31"] = Instance.new("TextButton", G2L["2d"]);
 G2L["31"]["AutoButtonColor"] = false;
@@ -576,10 +798,18 @@ G2L["31"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["31"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(49, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.toggle.UICorner
 G2L["32"] = Instance.new("UICorner", G2L["31"]);
 G2L["32"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(50, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.toggle.UIStroke
 G2L["33"] = Instance.new("UIStroke", G2L["31"]);
@@ -588,10 +818,18 @@ G2L["33"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["33"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(51, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.toggle.UIGradient
 G2L["34"] = Instance.new("UIGradient", G2L["31"]);
 G2L["34"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(52, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.toggle.Frame
 G2L["35"] = Instance.new("Frame", G2L["31"]);
@@ -602,10 +840,18 @@ G2L["35"]["Position"] = UDim2.new(0, 0, -0.04545, 0);
 G2L["35"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(53, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.toggle.Frame.UICorner
 G2L["36"] = Instance.new("UICorner", G2L["35"]);
 G2L["36"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(54, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.toggle.Frame.ImageLabel
 G2L["37"] = Instance.new("ImageLabel", G2L["35"]);
@@ -619,6 +865,10 @@ G2L["37"]["ImageTransparency"] = 0.6;
 G2L["37"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["37"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(55, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje1.TextLabel1
 G2L["38"] = Instance.new("TextLabel", G2L["2d"]);
@@ -640,12 +890,20 @@ G2L["38"]["TextWrapped"] = true;
 G2L["38"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(56, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.UIListLayout
 G2L["39"] = Instance.new("UIListLayout", G2L["2c"]);
 G2L["39"]["HorizontalAlignment"] = Enum.HorizontalAlignment.Center;
 G2L["39"]["Padding"] = UDim.new(0, 9);
 G2L["39"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
 
+
+
+UpdateBuildHint(57, TotalInstances, [[UIListLayout | UIListLayout]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3500
 G2L["3a"] = Instance.new("Frame", G2L["2c"]);
@@ -657,6 +915,10 @@ G2L["3a"]["Name"] = [[Frame3500]];
 G2L["3a"]["Position"] = UDim2.new(0.26846, 0, 0, 0);
 G2L["3a"]["Size"] = UDim2.new(0, 138, 0, 0);
 
+
+
+UpdateBuildHint(58, TotalInstances, [[Frame | Frame3500]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje
 G2L["3b"] = Instance.new("Frame", G2L["2c"]);
@@ -670,6 +932,10 @@ G2L["3b"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["3b"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(59, TotalInstances, [[Frame | jeje]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.UIGradient
 G2L["3c"] = Instance.new("UIGradient", G2L["3b"]);
 G2L["3c"]["Offset"] = Vector2.new(0, 0.7);
@@ -677,11 +943,19 @@ G2L["3c"]["Rotation"] = 70;
 G2L["3c"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(60, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.UIStroke
 G2L["3d"] = Instance.new("UIStroke", G2L["3b"]);
 G2L["3d"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["3d"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(61, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.TextLabel
 G2L["3e"] = Instance.new("TextLabel", G2L["3b"]);
@@ -701,6 +975,10 @@ G2L["3e"]["TextWrapped"] = true;
 G2L["3e"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(62, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.toggle
 G2L["3f"] = Instance.new("TextButton", G2L["3b"]);
 G2L["3f"]["AutoButtonColor"] = false;
@@ -716,10 +994,18 @@ G2L["3f"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["3f"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(63, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.toggle.UICorner
 G2L["40"] = Instance.new("UICorner", G2L["3f"]);
 G2L["40"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(64, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.toggle.UIStroke
 G2L["41"] = Instance.new("UIStroke", G2L["3f"]);
@@ -728,10 +1014,18 @@ G2L["41"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["41"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(65, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.toggle.UIGradient
 G2L["42"] = Instance.new("UIGradient", G2L["3f"]);
 G2L["42"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(66, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.toggle.Frame
 G2L["43"] = Instance.new("Frame", G2L["3f"]);
@@ -742,10 +1036,18 @@ G2L["43"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["43"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(67, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.toggle.Frame.UICorner
 G2L["44"] = Instance.new("UICorner", G2L["43"]);
 G2L["44"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(68, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.toggle.Frame.ImageLabel
 G2L["45"] = Instance.new("ImageLabel", G2L["43"]);
@@ -759,6 +1061,10 @@ G2L["45"]["ImageTransparency"] = 0.6;
 G2L["45"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["45"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(69, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.jeje.TextLabel1
 G2L["46"] = Instance.new("TextLabel", G2L["3b"]);
@@ -780,6 +1086,10 @@ G2L["46"]["TextWrapped"] = true;
 G2L["46"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(70, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435
 G2L["47"] = Instance.new("Frame", G2L["2c"]);
 G2L["47"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -792,6 +1102,10 @@ G2L["47"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["47"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(71, TotalInstances, [[Frame | Frame3435]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.UIGradient
 G2L["48"] = Instance.new("UIGradient", G2L["47"]);
 G2L["48"]["Offset"] = Vector2.new(0, 0.7);
@@ -799,11 +1113,19 @@ G2L["48"]["Rotation"] = 70;
 G2L["48"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(72, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.UIStroke
 G2L["49"] = Instance.new("UIStroke", G2L["47"]);
 G2L["49"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["49"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(73, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.TextLabel
 G2L["4a"] = Instance.new("TextLabel", G2L["47"]);
@@ -822,6 +1144,10 @@ G2L["4a"]["TextSize"] = 14;
 G2L["4a"]["TextWrapped"] = true;
 G2L["4a"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
+
+
+UpdateBuildHint(74, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.TextLabel
 G2L["4b"] = Instance.new("TextLabel", G2L["47"]);
@@ -842,13 +1168,16 @@ G2L["4b"]["TextWrapped"] = true;
 G2L["4b"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(75, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.TextBox
 G2L["4c"] = Instance.new("TextBox", G2L["47"]);
 G2L["4c"]["BackgroundColor3"] = Color3.fromRGB(0, 80, 3);
 G2L["4c"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["4c"]["BorderSizePixel"] = 0;
 G2L["4c"]["ClearTextOnFocus"] = false;
-G2L["4c"]["CursorPosition"] = -1;
 G2L["4c"]["FontFace"] = Font.new([[rbxasset://fonts/families/Nunito.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
 G2L["4c"]["PlaceholderColor3"] = Color3.fromRGB(7, 115, 37);
 G2L["4c"]["PlaceholderText"] = [[5–240]];
@@ -859,6 +1188,10 @@ G2L["4c"]["TextColor3"] = Color3.fromRGB(93, 255, 93);
 G2L["4c"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(76, TotalInstances, [[TextBox | TextBox]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.TextBox.UIStroke
 G2L["4d"] = Instance.new("UIStroke", G2L["4c"]);
 G2L["4d"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -866,21 +1199,37 @@ G2L["4d"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["4d"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(77, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.TextBox.UIGradient
 G2L["4e"] = Instance.new("UIGradient", G2L["4c"]);
 G2L["4e"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(78, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.TextBox.UICorner
 G2L["4f"] = Instance.new("UICorner", G2L["4c"]);
 G2L["4f"]["CornerRadius"] = UDim.new(0, 30);
 
 
+
+UpdateBuildHint(79, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame3435.TextBox.UIStroke
 G2L["50"] = Instance.new("UIStroke", G2L["4c"]);
 G2L["50"]["Color"] = Color3.fromRGB(20, 152, 57);
 G2L["50"]["Transparency"] = 0.4;
 
+
+
+UpdateBuildHint(80, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame
 G2L["51"] = Instance.new("Frame", G2L["2c"]);
@@ -893,10 +1242,18 @@ G2L["51"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["51"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(81, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame.UIGradient
 G2L["52"] = Instance.new("UIGradient", G2L["51"]);
 G2L["52"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(82, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame
 G2L["53"] = Instance.new("Frame", G2L["2c"]);
@@ -909,10 +1266,18 @@ G2L["53"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["53"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(83, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame.UIGradient
 G2L["54"] = Instance.new("UIGradient", G2L["53"]);
 G2L["54"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(84, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame
 G2L["55"] = Instance.new("Frame", G2L["2c"]);
@@ -925,10 +1290,18 @@ G2L["55"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["55"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(85, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.Frame.UIGradient
 G2L["56"] = Instance.new("UIGradient", G2L["55"]);
 G2L["56"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(86, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.TextLabel
 G2L["57"] = Instance.new("TextLabel", G2L["2c"]);
@@ -947,6 +1320,10 @@ G2L["57"]["TextSize"] = 14;
 G2L["57"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(87, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.TextLabel.ImageLabel
 G2L["58"] = Instance.new("ImageLabel", G2L["57"]);
 G2L["58"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -960,6 +1337,10 @@ G2L["58"]["Position"] = UDim2.new(-0.30233, 0, -1.07692, 0);
 G2L["58"]["Size"] = UDim2.new(0, 417, 0, 82);
 
 
+
+UpdateBuildHint(88, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.TextLabel.UIStroke
 G2L["59"] = Instance.new("UIStroke", G2L["57"]);
 G2L["59"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -968,6 +1349,10 @@ G2L["59"]["Color"] = Color3.fromRGB(0, 93, 34);
 G2L["59"]["Thickness"] = 2;
 G2L["59"]["Transparency"] = 0.7;
 
+
+
+UpdateBuildHint(89, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.texttemplate
 G2L["5a"] = Instance.new("TextLabel", G2L["2c"]);
@@ -988,16 +1373,28 @@ G2L["5a"]["TextWrapped"] = true;
 G2L["5a"]["Visible"] = false;
 
 
+
+UpdateBuildHint(90, TotalInstances, [[TextLabel | texttemplate]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.texttemplate.UIGradient
 G2L["5b"] = Instance.new("UIGradient", G2L["5a"]);
 G2L["5b"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(108, 108, 108))};
 G2L["5b"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(91, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.texttemplate.UIStroke
 G2L["5c"] = Instance.new("UIStroke", G2L["5a"]);
 
 
+
+
+UpdateBuildHint(92, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.toggle template
 G2L["5d"] = Instance.new("Frame", G2L["2c"]);
@@ -1012,17 +1409,29 @@ G2L["5d"]["Size"] = UDim2.new(0, 281, 0, 19);
 G2L["5d"]["Visible"] = false;
 
 
+
+UpdateBuildHint(93, TotalInstances, [[Frame | toggle template]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.toggle template.UIGradient
 G2L["5e"] = Instance.new("UIGradient", G2L["5d"]);
 G2L["5e"]["Offset"] = Vector2.new(0, 0.7);
 G2L["5e"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.504, 0.54375), NumberSequenceKeypoint.new(0.580, 0.43125), NumberSequenceKeypoint.new(0.643, 0.64375), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(94, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.toggle template.UIStroke
 G2L["5f"] = Instance.new("UIStroke", G2L["5d"]);
 G2L["5f"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["5f"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(95, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.toggle template.TextLabel
 G2L["60"] = Instance.new("TextLabel", G2L["5d"]);
@@ -1042,6 +1451,10 @@ G2L["60"]["TextWrapped"] = true;
 G2L["60"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(96, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.toggle template.toggle
 G2L["61"] = Instance.new("TextButton", G2L["5d"]);
 G2L["61"]["AutoButtonColor"] = false;
@@ -1057,6 +1470,10 @@ G2L["61"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["61"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(97, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.toggle template.toggle.UIStroke
 G2L["62"] = Instance.new("UIStroke", G2L["61"]);
 G2L["62"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -1064,10 +1481,18 @@ G2L["62"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["62"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(98, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.toggle template.toggle.UIGradient
 G2L["63"] = Instance.new("UIGradient", G2L["61"]);
 G2L["63"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(99, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.toggle template.toggle.TextLabel
 G2L["64"] = Instance.new("TextLabel", G2L["61"]);
@@ -1085,6 +1510,10 @@ G2L["64"]["TextSize"] = 14;
 G2L["64"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(100, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number / string template
 G2L["65"] = Instance.new("Frame", G2L["2c"]);
 G2L["65"]["BackgroundColor3"] = Color3.fromRGB(105, 145, 255);
@@ -1098,17 +1527,29 @@ G2L["65"]["Size"] = UDim2.new(0, 281, 0, 19);
 G2L["65"]["Visible"] = false;
 
 
+
+UpdateBuildHint(101, TotalInstances, [[Frame | number / string template]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number / string template.UIGradient
 G2L["66"] = Instance.new("UIGradient", G2L["65"]);
 G2L["66"]["Offset"] = Vector2.new(0, 0.7);
 G2L["66"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.504, 0.54375), NumberSequenceKeypoint.new(0.580, 0.43125), NumberSequenceKeypoint.new(0.643, 0.64375), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(102, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number / string template.UIStroke
 G2L["67"] = Instance.new("UIStroke", G2L["65"]);
 G2L["67"]["Color"] = Color3.fromRGB(0, 208, 255);
 G2L["67"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(103, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number / string template.TextLabel
 G2L["68"] = Instance.new("TextLabel", G2L["65"]);
@@ -1128,6 +1569,10 @@ G2L["68"]["TextWrapped"] = true;
 G2L["68"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(104, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number / string template.TextBox
 G2L["69"] = Instance.new("TextBox", G2L["65"]);
 G2L["69"]["BackgroundColor3"] = Color3.fromRGB(0, 39, 80);
@@ -1145,10 +1590,18 @@ G2L["69"]["TextSize"] = 14;
 G2L["69"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(105, TotalInstances, [[TextBox | TextBox]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number / string template.TextBox.UIGradient
 G2L["6a"] = Instance.new("UIGradient", G2L["69"]);
 G2L["6a"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(106, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number / string template.TextBox.UIStroke
 G2L["6b"] = Instance.new("UIStroke", G2L["69"]);
@@ -1156,6 +1609,10 @@ G2L["6b"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
 G2L["6b"]["Color"] = Color3.fromRGB(0, 120, 157);
 G2L["6b"]["Transparency"] = 0.45;
 
+
+
+UpdateBuildHint(107, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template
 G2L["6c"] = Instance.new("Frame", G2L["2c"]);
@@ -1170,17 +1627,29 @@ G2L["6c"]["Size"] = UDim2.new(0, 281, 0, 19);
 G2L["6c"]["Visible"] = false;
 
 
+
+UpdateBuildHint(108, TotalInstances, [[Frame | number slider template]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.UIGradient
 G2L["6d"] = Instance.new("UIGradient", G2L["6c"]);
 G2L["6d"]["Offset"] = Vector2.new(0, 0.7);
 G2L["6d"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.504, 0.54375), NumberSequenceKeypoint.new(0.580, 0.43125), NumberSequenceKeypoint.new(0.643, 0.64375), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(109, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.UIStroke
 G2L["6e"] = Instance.new("UIStroke", G2L["6c"]);
 G2L["6e"]["Color"] = Color3.fromRGB(255, 208, 19);
 G2L["6e"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(110, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.TextLabel
 G2L["6f"] = Instance.new("TextLabel", G2L["6c"]);
@@ -1200,6 +1669,10 @@ G2L["6f"]["TextWrapped"] = true;
 G2L["6f"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(111, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame
 G2L["70"] = Instance.new("Frame", G2L["6c"]);
 G2L["70"]["BackgroundColor3"] = Color3.fromRGB(80, 64, 0);
@@ -1209,10 +1682,18 @@ G2L["70"]["Position"] = UDim2.new(0.56002, 0, 0.112, 0);
 G2L["70"]["Size"] = UDim2.new(0, 119, 0, 15);
 
 
+
+UpdateBuildHint(112, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.UIGradient
 G2L["71"] = Instance.new("UIGradient", G2L["70"]);
 G2L["71"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(113, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.UIStroke
 G2L["72"] = Instance.new("UIStroke", G2L["70"]);
@@ -1220,6 +1701,10 @@ G2L["72"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
 G2L["72"]["Color"] = Color3.fromRGB(157, 147, 0);
 G2L["72"]["Transparency"] = 0.45;
 
+
+
+UpdateBuildHint(114, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.TextLabel
 G2L["73"] = Instance.new("TextLabel", G2L["70"]);
@@ -1240,6 +1725,10 @@ G2L["73"]["TextWrapped"] = true;
 G2L["73"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(115, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.TextButton
 G2L["74"] = Instance.new("TextButton", G2L["70"]);
 G2L["74"]["BackgroundColor3"] = Color3.fromRGB(34, 25, 11);
@@ -1251,6 +1740,10 @@ G2L["74"]["Text"] = [[]];
 G2L["74"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["74"]["TextSize"] = 14;
 
+
+
+UpdateBuildHint(116, TotalInstances, [[TextButton | TextButton]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.TextButton.ImageLabel
 G2L["75"] = Instance.new("ImageLabel", G2L["74"]);
@@ -1266,6 +1759,10 @@ G2L["75"]["Size"] = UDim2.new(0, 177, 0, 138);
 G2L["75"]["Visible"] = false;
 
 
+
+UpdateBuildHint(117, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.TextButton.ImageLabel
 G2L["76"] = Instance.new("ImageLabel", G2L["74"]);
 G2L["76"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -1279,6 +1776,10 @@ G2L["76"]["Position"] = UDim2.new(-8.46996, 0, -2.1232, 0);
 G2L["76"]["Size"] = UDim2.new(0, 72, 0, 77);
 G2L["76"]["Visible"] = false;
 
+
+
+UpdateBuildHint(118, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.TextButton.ImageLabel
 G2L["77"] = Instance.new("ImageLabel", G2L["74"]);
@@ -1294,6 +1795,10 @@ G2L["77"]["Size"] = UDim2.new(0, 33, 0, 30);
 G2L["77"]["Visible"] = false;
 
 
+
+UpdateBuildHint(119, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.TextButton.ImageLabel
 G2L["78"] = Instance.new("ImageLabel", G2L["74"]);
 G2L["78"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -1306,6 +1811,10 @@ G2L["78"]["Position"] = UDim2.new(-3.71996, 0, -0.6, 0);
 G2L["78"]["Size"] = UDim2.new(0, 33, 0, 30);
 G2L["78"]["Visible"] = false;
 
+
+
+UpdateBuildHint(120, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.number slider template.Frame.TextButton.ImageLabel
 G2L["79"] = Instance.new("ImageLabel", G2L["74"]);
@@ -1321,6 +1830,10 @@ G2L["79"]["Size"] = UDim2.new(0, 521, 0, 314);
 G2L["79"]["Visible"] = false;
 
 
+
+UpdateBuildHint(121, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template
 G2L["7a"] = Instance.new("Frame", G2L["2c"]);
 G2L["7a"]["BackgroundColor3"] = Color3.fromRGB(255, 119, 121);
@@ -1335,17 +1848,29 @@ G2L["7a"]["Visible"] = false;
 G2L["7a"]["ZIndex"] = 2;
 
 
+
+UpdateBuildHint(122, TotalInstances, [[Frame | dropdown template]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.UIGradient
 G2L["7b"] = Instance.new("UIGradient", G2L["7a"]);
 G2L["7b"]["Offset"] = Vector2.new(0, 0.7);
 G2L["7b"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.504, 0.54375), NumberSequenceKeypoint.new(0.580, 0.43125), NumberSequenceKeypoint.new(0.643, 0.64375), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(123, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.UIStroke
 G2L["7c"] = Instance.new("UIStroke", G2L["7a"]);
 G2L["7c"]["Color"] = Color3.fromRGB(255, 146, 148);
 G2L["7c"]["Transparency"] = 0.67;
 
+
+
+UpdateBuildHint(124, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.TextLabel
 G2L["7d"] = Instance.new("TextLabel", G2L["7a"]);
@@ -1365,6 +1890,10 @@ G2L["7d"]["TextWrapped"] = true;
 G2L["7d"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(125, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.toggle
 G2L["7e"] = Instance.new("TextButton", G2L["7a"]);
 G2L["7e"]["BackgroundColor3"] = Color3.fromRGB(80, 0, 15);
@@ -1379,6 +1908,10 @@ G2L["7e"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["7e"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(126, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.toggle.UIStroke
 G2L["7f"] = Instance.new("UIStroke", G2L["7e"]);
 G2L["7f"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -1386,10 +1919,18 @@ G2L["7f"]["Color"] = Color3.fromRGB(157, 0, 3);
 G2L["7f"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(127, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.toggle.UIGradient
 G2L["80"] = Instance.new("UIGradient", G2L["7e"]);
 G2L["80"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(128, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.toggle.TextLabel
 G2L["81"] = Instance.new("TextLabel", G2L["7e"]);
@@ -1407,6 +1948,10 @@ G2L["81"]["TextSize"] = 14;
 G2L["81"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(129, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame
 G2L["82"] = Instance.new("Frame", G2L["7a"]);
 G2L["82"]["BackgroundColor3"] = Color3.fromRGB(122, 57, 58);
@@ -1420,11 +1965,19 @@ G2L["82"]["Size"] = UDim2.new(0, 281, 0, 0);
 G2L["82"]["ZIndex"] = 3;
 
 
+
+UpdateBuildHint(130, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.UIStroke
 G2L["83"] = Instance.new("UIStroke", G2L["82"]);
 G2L["83"]["Color"] = Color3.fromRGB(255, 146, 148);
 G2L["83"]["Transparency"] = 0.67;
 
+
+
+UpdateBuildHint(131, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.ImageLabel
 G2L["84"] = Instance.new("ImageLabel", G2L["82"]);
@@ -1439,12 +1992,20 @@ G2L["84"]["Rotation"] = 180;
 G2L["84"]["Size"] = UDim2.new(1, 0, 1, 0);
 
 
+
+UpdateBuildHint(132, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.ImageLabel.White Fade
 G2L["85"] = Instance.new("Decal", G2L["84"]);
 G2L["85"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["85"]["Name"] = [[White Fade]];
 G2L["85"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(133, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.ImageLabel
 G2L["86"] = Instance.new("ImageLabel", G2L["82"]);
@@ -1459,12 +2020,20 @@ G2L["86"]["Rotation"] = 180;
 G2L["86"]["Size"] = UDim2.new(1, 0, 0.22581, 0);
 
 
+
+UpdateBuildHint(134, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.ImageLabel.White Fade
 G2L["87"] = Instance.new("Decal", G2L["86"]);
 G2L["87"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["87"]["Name"] = [[White Fade]];
 G2L["87"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(135, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.ImageLabel
 G2L["88"] = Instance.new("ImageLabel", G2L["82"]);
@@ -1479,12 +2048,20 @@ G2L["88"]["Rotation"] = 180;
 G2L["88"]["Size"] = UDim2.new(1, 0, 0.22581, 0);
 
 
+
+UpdateBuildHint(136, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.ImageLabel.White Fade
 G2L["89"] = Instance.new("Decal", G2L["88"]);
 G2L["89"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["89"]["Name"] = [[White Fade]];
 G2L["89"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(137, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.Frame
 G2L["8a"] = Instance.new("Frame", G2L["82"]);
@@ -1496,6 +2073,10 @@ G2L["8a"]["Position"] = UDim2.new(0.03203, 0, 0.10769, 0);
 G2L["8a"]["Size"] = UDim2.new(0, 260, 0, 49);
 
 
+
+UpdateBuildHint(138, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.Frame.UIListLayout
 G2L["8b"] = Instance.new("UIListLayout", G2L["8a"]);
 G2L["8b"]["FillDirection"] = Enum.FillDirection.Horizontal;
@@ -1503,6 +2084,10 @@ G2L["8b"]["Padding"] = UDim.new(0, 7);
 G2L["8b"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
 G2L["8b"]["Wraps"] = true;
 
+
+
+UpdateBuildHint(139, TotalInstances, [[UIListLayout | UIListLayout]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.Frame.templatebtn
 G2L["8c"] = Instance.new("TextButton", G2L["8a"]);
@@ -1519,10 +2104,18 @@ G2L["8c"]["TextStrokeTransparency"] = 0.6;
 G2L["8c"]["Visible"] = false;
 
 
+
+UpdateBuildHint(140, TotalInstances, [[TextButton | templatebtn]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.Frame.templatebtn.UICorner
 G2L["8d"] = Instance.new("UICorner", G2L["8c"]);
 G2L["8d"]["CornerRadius"] = UDim.new(0, 5);
 
+
+
+UpdateBuildHint(141, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.Frame.templatebtn.UIStroke
 G2L["8e"] = Instance.new("UIStroke", G2L["8c"]);
@@ -1531,11 +2124,19 @@ G2L["8e"]["Thickness"] = 1.5;
 G2L["8e"]["Transparency"] = 0.4;
 
 
+
+UpdateBuildHint(142, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame.dropdown template.Frame.Frame.templatebtn.UIGradient
 G2L["8f"] = Instance.new("UIGradient", G2L["8c"]);
 G2L["8f"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(0.542, Color3.fromRGB(255, 160, 162)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 G2L["8f"]["Rotation"] = 40;
 
+
+
+UpdateBuildHint(143, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.HiddingFrame
 G2L["90"] = Instance.new("Frame", G2L["15"]);
@@ -1546,6 +2147,10 @@ G2L["90"]["BorderSizePixel"] = 0;
 G2L["90"]["Name"] = [[HiddingFrame]];
 G2L["90"]["Size"] = UDim2.new(1, 0, 1, 0);
 
+
+
+UpdateBuildHint(144, TotalInstances, [[Frame | HiddingFrame]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1
 G2L["91"] = Instance.new("ScrollingFrame", G2L["15"]);
@@ -1562,6 +2167,10 @@ G2L["91"]["Size"] = UDim2.new(0, 298, 0, 233);
 G2L["91"]["Visible"] = false;
 
 
+
+UpdateBuildHint(145, TotalInstances, [[ScrollingFrame | ScrollingFrame1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7
 G2L["92"] = Instance.new("Frame", G2L["91"]);
 G2L["92"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -1574,6 +2183,10 @@ G2L["92"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["92"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(146, TotalInstances, [[Frame | jeje7]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.UIGradient
 G2L["93"] = Instance.new("UIGradient", G2L["92"]);
 G2L["93"]["Offset"] = Vector2.new(0, 0.7);
@@ -1581,11 +2194,19 @@ G2L["93"]["Rotation"] = 70;
 G2L["93"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(147, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.UIStroke
 G2L["94"] = Instance.new("UIStroke", G2L["92"]);
 G2L["94"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["94"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(148, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.TextLabel
 G2L["95"] = Instance.new("TextLabel", G2L["92"]);
@@ -1605,6 +2226,10 @@ G2L["95"]["TextWrapped"] = true;
 G2L["95"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(149, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.toggle
 G2L["96"] = Instance.new("TextButton", G2L["92"]);
 G2L["96"]["AutoButtonColor"] = false;
@@ -1620,10 +2245,18 @@ G2L["96"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["96"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(150, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.toggle.UICorner
 G2L["97"] = Instance.new("UICorner", G2L["96"]);
 G2L["97"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(151, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.toggle.UIStroke
 G2L["98"] = Instance.new("UIStroke", G2L["96"]);
@@ -1632,10 +2265,18 @@ G2L["98"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["98"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(152, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.toggle.UIGradient
 G2L["99"] = Instance.new("UIGradient", G2L["96"]);
 G2L["99"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(153, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.toggle.Frame
 G2L["9a"] = Instance.new("Frame", G2L["96"]);
@@ -1646,10 +2287,18 @@ G2L["9a"]["Position"] = UDim2.new(0, 0, -0.04545, 0);
 G2L["9a"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(154, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.toggle.Frame.UICorner
 G2L["9b"] = Instance.new("UICorner", G2L["9a"]);
 G2L["9b"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(155, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.toggle.Frame.ImageLabel
 G2L["9c"] = Instance.new("ImageLabel", G2L["9a"]);
@@ -1663,6 +2312,10 @@ G2L["9c"]["ImageTransparency"] = 0.6;
 G2L["9c"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["9c"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(156, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje7.TextLabel1
 G2L["9d"] = Instance.new("TextLabel", G2L["92"]);
@@ -1684,12 +2337,20 @@ G2L["9d"]["TextWrapped"] = true;
 G2L["9d"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(157, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.UIListLayout
 G2L["9e"] = Instance.new("UIListLayout", G2L["91"]);
 G2L["9e"]["HorizontalAlignment"] = Enum.HorizontalAlignment.Center;
 G2L["9e"]["Padding"] = UDim.new(0, 9);
 G2L["9e"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
 
+
+
+UpdateBuildHint(158, TotalInstances, [[UIListLayout | UIListLayout]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame3500
 G2L["9f"] = Instance.new("Frame", G2L["91"]);
@@ -1701,6 +2362,10 @@ G2L["9f"]["Name"] = [[Frame3500]];
 G2L["9f"]["Position"] = UDim2.new(0.26846, 0, 0, 0);
 G2L["9f"]["Size"] = UDim2.new(0, 138, 0, 0);
 
+
+
+UpdateBuildHint(159, TotalInstances, [[Frame | Frame3500]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8
 G2L["a0"] = Instance.new("Frame", G2L["91"]);
@@ -1714,6 +2379,10 @@ G2L["a0"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["a0"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(160, TotalInstances, [[Frame | jeje8]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.UIGradient
 G2L["a1"] = Instance.new("UIGradient", G2L["a0"]);
 G2L["a1"]["Offset"] = Vector2.new(0, 0.7);
@@ -1721,11 +2390,19 @@ G2L["a1"]["Rotation"] = 70;
 G2L["a1"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(161, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.UIStroke
 G2L["a2"] = Instance.new("UIStroke", G2L["a0"]);
 G2L["a2"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["a2"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(162, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.TextLabel
 G2L["a3"] = Instance.new("TextLabel", G2L["a0"]);
@@ -1745,6 +2422,10 @@ G2L["a3"]["TextWrapped"] = true;
 G2L["a3"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(163, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.toggle
 G2L["a4"] = Instance.new("TextButton", G2L["a0"]);
 G2L["a4"]["AutoButtonColor"] = false;
@@ -1760,10 +2441,18 @@ G2L["a4"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["a4"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(164, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.toggle.UICorner
 G2L["a5"] = Instance.new("UICorner", G2L["a4"]);
 G2L["a5"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(165, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.toggle.UIStroke
 G2L["a6"] = Instance.new("UIStroke", G2L["a4"]);
@@ -1772,10 +2461,18 @@ G2L["a6"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["a6"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(166, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.toggle.UIGradient
 G2L["a7"] = Instance.new("UIGradient", G2L["a4"]);
 G2L["a7"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(167, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.toggle.Frame
 G2L["a8"] = Instance.new("Frame", G2L["a4"]);
@@ -1786,10 +2483,18 @@ G2L["a8"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["a8"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(168, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.toggle.Frame.UICorner
 G2L["a9"] = Instance.new("UICorner", G2L["a8"]);
 G2L["a9"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(169, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.toggle.Frame.ImageLabel
 G2L["aa"] = Instance.new("ImageLabel", G2L["a8"]);
@@ -1803,6 +2508,10 @@ G2L["aa"]["ImageTransparency"] = 0.6;
 G2L["aa"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["aa"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(170, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje8.TextLabel1
 G2L["ab"] = Instance.new("TextLabel", G2L["a0"]);
@@ -1824,6 +2533,10 @@ G2L["ab"]["TextWrapped"] = true;
 G2L["ab"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(171, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame
 G2L["ac"] = Instance.new("Frame", G2L["91"]);
 G2L["ac"]["BackgroundColor3"] = Color3.fromRGB(0, 255, 60);
@@ -1835,10 +2548,18 @@ G2L["ac"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["ac"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(172, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame.UIGradient
 G2L["ad"] = Instance.new("UIGradient", G2L["ac"]);
 G2L["ad"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(173, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame
 G2L["ae"] = Instance.new("Frame", G2L["91"]);
@@ -1851,10 +2572,18 @@ G2L["ae"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["ae"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(174, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame.UIGradient
 G2L["af"] = Instance.new("UIGradient", G2L["ae"]);
 G2L["af"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(175, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame
 G2L["b0"] = Instance.new("Frame", G2L["91"]);
@@ -1867,10 +2596,18 @@ G2L["b0"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["b0"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(176, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame.UIGradient
 G2L["b1"] = Instance.new("UIGradient", G2L["b0"]);
 G2L["b1"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(177, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame
 G2L["b2"] = Instance.new("Frame", G2L["91"]);
@@ -1883,10 +2620,18 @@ G2L["b2"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["b2"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(178, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame.UIGradient
 G2L["b3"] = Instance.new("UIGradient", G2L["b2"]);
 G2L["b3"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(179, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.texttemplate
 G2L["b4"] = Instance.new("TextLabel", G2L["91"]);
@@ -1907,16 +2652,28 @@ G2L["b4"]["TextWrapped"] = true;
 G2L["b4"]["Visible"] = false;
 
 
+
+UpdateBuildHint(180, TotalInstances, [[TextLabel | texttemplate]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.texttemplate.UIGradient
 G2L["b5"] = Instance.new("UIGradient", G2L["b4"]);
 G2L["b5"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(108, 108, 108))};
 G2L["b5"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(181, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.texttemplate.UIStroke
 G2L["b6"] = Instance.new("UIStroke", G2L["b4"]);
 
 
+
+
+UpdateBuildHint(182, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.toggle template
 G2L["b7"] = Instance.new("Frame", G2L["91"]);
@@ -1931,17 +2688,29 @@ G2L["b7"]["Size"] = UDim2.new(0, 281, 0, 19);
 G2L["b7"]["Visible"] = false;
 
 
+
+UpdateBuildHint(183, TotalInstances, [[Frame | toggle template]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.toggle template.UIGradient
 G2L["b8"] = Instance.new("UIGradient", G2L["b7"]);
 G2L["b8"]["Offset"] = Vector2.new(0, 0.7);
 G2L["b8"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.504, 0.54375), NumberSequenceKeypoint.new(0.580, 0.43125), NumberSequenceKeypoint.new(0.643, 0.64375), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(184, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.toggle template.UIStroke
 G2L["b9"] = Instance.new("UIStroke", G2L["b7"]);
 G2L["b9"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["b9"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(185, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.toggle template.TextLabel
 G2L["ba"] = Instance.new("TextLabel", G2L["b7"]);
@@ -1961,6 +2730,10 @@ G2L["ba"]["TextWrapped"] = true;
 G2L["ba"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(186, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.toggle template.toggle
 G2L["bb"] = Instance.new("TextButton", G2L["b7"]);
 G2L["bb"]["AutoButtonColor"] = false;
@@ -1976,6 +2749,10 @@ G2L["bb"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["bb"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(187, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.toggle template.toggle.UIStroke
 G2L["bc"] = Instance.new("UIStroke", G2L["bb"]);
 G2L["bc"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -1983,10 +2760,18 @@ G2L["bc"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["bc"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(188, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.toggle template.toggle.UIGradient
 G2L["bd"] = Instance.new("UIGradient", G2L["bb"]);
 G2L["bd"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(189, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.toggle template.toggle.TextLabel
 G2L["be"] = Instance.new("TextLabel", G2L["bb"]);
@@ -2004,6 +2789,10 @@ G2L["be"]["TextSize"] = 14;
 G2L["be"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(190, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number / string template
 G2L["bf"] = Instance.new("Frame", G2L["91"]);
 G2L["bf"]["BackgroundColor3"] = Color3.fromRGB(105, 145, 255);
@@ -2017,17 +2806,29 @@ G2L["bf"]["Size"] = UDim2.new(0, 281, 0, 19);
 G2L["bf"]["Visible"] = false;
 
 
+
+UpdateBuildHint(191, TotalInstances, [[Frame | number / string template]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number / string template.UIGradient
 G2L["c0"] = Instance.new("UIGradient", G2L["bf"]);
 G2L["c0"]["Offset"] = Vector2.new(0, 0.7);
 G2L["c0"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.504, 0.54375), NumberSequenceKeypoint.new(0.580, 0.43125), NumberSequenceKeypoint.new(0.643, 0.64375), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(192, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number / string template.UIStroke
 G2L["c1"] = Instance.new("UIStroke", G2L["bf"]);
 G2L["c1"]["Color"] = Color3.fromRGB(0, 208, 255);
 G2L["c1"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(193, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number / string template.TextLabel
 G2L["c2"] = Instance.new("TextLabel", G2L["bf"]);
@@ -2047,6 +2848,10 @@ G2L["c2"]["TextWrapped"] = true;
 G2L["c2"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(194, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number / string template.TextBox
 G2L["c3"] = Instance.new("TextBox", G2L["bf"]);
 G2L["c3"]["BackgroundColor3"] = Color3.fromRGB(0, 39, 80);
@@ -2064,10 +2869,18 @@ G2L["c3"]["TextSize"] = 14;
 G2L["c3"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(195, TotalInstances, [[TextBox | TextBox]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number / string template.TextBox.UIGradient
 G2L["c4"] = Instance.new("UIGradient", G2L["c3"]);
 G2L["c4"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(196, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number / string template.TextBox.UIStroke
 G2L["c5"] = Instance.new("UIStroke", G2L["c3"]);
@@ -2075,6 +2888,10 @@ G2L["c5"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
 G2L["c5"]["Color"] = Color3.fromRGB(0, 120, 157);
 G2L["c5"]["Transparency"] = 0.45;
 
+
+
+UpdateBuildHint(197, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template
 G2L["c6"] = Instance.new("Frame", G2L["91"]);
@@ -2089,17 +2906,29 @@ G2L["c6"]["Size"] = UDim2.new(0, 281, 0, 19);
 G2L["c6"]["Visible"] = false;
 
 
+
+UpdateBuildHint(198, TotalInstances, [[Frame | number slider template]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.UIGradient
 G2L["c7"] = Instance.new("UIGradient", G2L["c6"]);
 G2L["c7"]["Offset"] = Vector2.new(0, 0.7);
 G2L["c7"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.504, 0.54375), NumberSequenceKeypoint.new(0.580, 0.43125), NumberSequenceKeypoint.new(0.643, 0.64375), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(199, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.UIStroke
 G2L["c8"] = Instance.new("UIStroke", G2L["c6"]);
 G2L["c8"]["Color"] = Color3.fromRGB(255, 208, 19);
 G2L["c8"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(200, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.TextLabel
 G2L["c9"] = Instance.new("TextLabel", G2L["c6"]);
@@ -2119,6 +2948,10 @@ G2L["c9"]["TextWrapped"] = true;
 G2L["c9"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(201, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame
 G2L["ca"] = Instance.new("Frame", G2L["c6"]);
 G2L["ca"]["BackgroundColor3"] = Color3.fromRGB(80, 64, 0);
@@ -2128,10 +2961,18 @@ G2L["ca"]["Position"] = UDim2.new(0.56002, 0, 0.112, 0);
 G2L["ca"]["Size"] = UDim2.new(0, 119, 0, 15);
 
 
+
+UpdateBuildHint(202, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.UIGradient
 G2L["cb"] = Instance.new("UIGradient", G2L["ca"]);
 G2L["cb"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(203, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.UIStroke
 G2L["cc"] = Instance.new("UIStroke", G2L["ca"]);
@@ -2139,6 +2980,10 @@ G2L["cc"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
 G2L["cc"]["Color"] = Color3.fromRGB(157, 147, 0);
 G2L["cc"]["Transparency"] = 0.45;
 
+
+
+UpdateBuildHint(204, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.TextLabel
 G2L["cd"] = Instance.new("TextLabel", G2L["ca"]);
@@ -2159,6 +3004,10 @@ G2L["cd"]["TextWrapped"] = true;
 G2L["cd"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(205, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.TextButton
 G2L["ce"] = Instance.new("TextButton", G2L["ca"]);
 G2L["ce"]["BackgroundColor3"] = Color3.fromRGB(34, 25, 11);
@@ -2170,6 +3019,10 @@ G2L["ce"]["Text"] = [[]];
 G2L["ce"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["ce"]["TextSize"] = 14;
 
+
+
+UpdateBuildHint(206, TotalInstances, [[TextButton | TextButton]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.TextButton.ImageLabel
 G2L["cf"] = Instance.new("ImageLabel", G2L["ce"]);
@@ -2185,6 +3038,10 @@ G2L["cf"]["Size"] = UDim2.new(0, 177, 0, 138);
 G2L["cf"]["Visible"] = false;
 
 
+
+UpdateBuildHint(207, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.TextButton.ImageLabel
 G2L["d0"] = Instance.new("ImageLabel", G2L["ce"]);
 G2L["d0"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -2198,6 +3055,10 @@ G2L["d0"]["Position"] = UDim2.new(-8.46996, 0, -2.1232, 0);
 G2L["d0"]["Size"] = UDim2.new(0, 72, 0, 77);
 G2L["d0"]["Visible"] = false;
 
+
+
+UpdateBuildHint(208, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.TextButton.ImageLabel
 G2L["d1"] = Instance.new("ImageLabel", G2L["ce"]);
@@ -2213,6 +3074,10 @@ G2L["d1"]["Size"] = UDim2.new(0, 33, 0, 30);
 G2L["d1"]["Visible"] = false;
 
 
+
+UpdateBuildHint(209, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.TextButton.ImageLabel
 G2L["d2"] = Instance.new("ImageLabel", G2L["ce"]);
 G2L["d2"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -2225,6 +3090,10 @@ G2L["d2"]["Position"] = UDim2.new(-3.71996, 0, -0.6, 0);
 G2L["d2"]["Size"] = UDim2.new(0, 33, 0, 30);
 G2L["d2"]["Visible"] = false;
 
+
+
+UpdateBuildHint(210, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.number slider template.Frame.TextButton.ImageLabel
 G2L["d3"] = Instance.new("ImageLabel", G2L["ce"]);
@@ -2240,6 +3109,10 @@ G2L["d3"]["Size"] = UDim2.new(0, 521, 0, 314);
 G2L["d3"]["Visible"] = false;
 
 
+
+UpdateBuildHint(211, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template
 G2L["d4"] = Instance.new("Frame", G2L["91"]);
 G2L["d4"]["BackgroundColor3"] = Color3.fromRGB(255, 119, 121);
@@ -2254,17 +3127,29 @@ G2L["d4"]["Visible"] = false;
 G2L["d4"]["ZIndex"] = 2;
 
 
+
+UpdateBuildHint(212, TotalInstances, [[Frame | dropdown template]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.UIGradient
 G2L["d5"] = Instance.new("UIGradient", G2L["d4"]);
 G2L["d5"]["Offset"] = Vector2.new(0, 0.7);
 G2L["d5"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.504, 0.54375), NumberSequenceKeypoint.new(0.580, 0.43125), NumberSequenceKeypoint.new(0.643, 0.64375), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(213, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.UIStroke
 G2L["d6"] = Instance.new("UIStroke", G2L["d4"]);
 G2L["d6"]["Color"] = Color3.fromRGB(255, 146, 148);
 G2L["d6"]["Transparency"] = 0.67;
 
+
+
+UpdateBuildHint(214, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.TextLabel
 G2L["d7"] = Instance.new("TextLabel", G2L["d4"]);
@@ -2284,6 +3169,10 @@ G2L["d7"]["TextWrapped"] = true;
 G2L["d7"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(215, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.toggle
 G2L["d8"] = Instance.new("TextButton", G2L["d4"]);
 G2L["d8"]["BackgroundColor3"] = Color3.fromRGB(80, 0, 15);
@@ -2298,6 +3187,10 @@ G2L["d8"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["d8"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(216, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.toggle.UIStroke
 G2L["d9"] = Instance.new("UIStroke", G2L["d8"]);
 G2L["d9"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -2305,10 +3198,18 @@ G2L["d9"]["Color"] = Color3.fromRGB(157, 0, 3);
 G2L["d9"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(217, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.toggle.UIGradient
 G2L["da"] = Instance.new("UIGradient", G2L["d8"]);
 G2L["da"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(218, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.toggle.TextLabel
 G2L["db"] = Instance.new("TextLabel", G2L["d8"]);
@@ -2326,6 +3227,10 @@ G2L["db"]["TextSize"] = 14;
 G2L["db"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(219, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame
 G2L["dc"] = Instance.new("Frame", G2L["d4"]);
 G2L["dc"]["BackgroundColor3"] = Color3.fromRGB(122, 57, 58);
@@ -2339,11 +3244,19 @@ G2L["dc"]["Size"] = UDim2.new(0, 281, 0, 0);
 G2L["dc"]["ZIndex"] = 3;
 
 
+
+UpdateBuildHint(220, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.UIStroke
 G2L["dd"] = Instance.new("UIStroke", G2L["dc"]);
 G2L["dd"]["Color"] = Color3.fromRGB(255, 146, 148);
 G2L["dd"]["Transparency"] = 0.67;
 
+
+
+UpdateBuildHint(221, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.ImageLabel
 G2L["de"] = Instance.new("ImageLabel", G2L["dc"]);
@@ -2358,12 +3271,20 @@ G2L["de"]["Rotation"] = 180;
 G2L["de"]["Size"] = UDim2.new(1, 0, 1, 0);
 
 
+
+UpdateBuildHint(222, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.ImageLabel.White Fade
 G2L["df"] = Instance.new("Decal", G2L["de"]);
 G2L["df"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["df"]["Name"] = [[White Fade]];
 G2L["df"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(223, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.ImageLabel
 G2L["e0"] = Instance.new("ImageLabel", G2L["dc"]);
@@ -2378,12 +3299,20 @@ G2L["e0"]["Rotation"] = 180;
 G2L["e0"]["Size"] = UDim2.new(1, 0, 0.22581, 0);
 
 
+
+UpdateBuildHint(224, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.ImageLabel.White Fade
 G2L["e1"] = Instance.new("Decal", G2L["e0"]);
 G2L["e1"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["e1"]["Name"] = [[White Fade]];
 G2L["e1"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(225, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.ImageLabel
 G2L["e2"] = Instance.new("ImageLabel", G2L["dc"]);
@@ -2398,12 +3327,20 @@ G2L["e2"]["Rotation"] = 180;
 G2L["e2"]["Size"] = UDim2.new(1, 0, 0.22581, 0);
 
 
+
+UpdateBuildHint(226, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.ImageLabel.White Fade
 G2L["e3"] = Instance.new("Decal", G2L["e2"]);
 G2L["e3"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["e3"]["Name"] = [[White Fade]];
 G2L["e3"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(227, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.Frame
 G2L["e4"] = Instance.new("Frame", G2L["dc"]);
@@ -2415,6 +3352,10 @@ G2L["e4"]["Position"] = UDim2.new(0.03203, 0, 0.10769, 0);
 G2L["e4"]["Size"] = UDim2.new(0, 260, 0, 49);
 
 
+
+UpdateBuildHint(228, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.Frame.UIListLayout
 G2L["e5"] = Instance.new("UIListLayout", G2L["e4"]);
 G2L["e5"]["FillDirection"] = Enum.FillDirection.Horizontal;
@@ -2422,6 +3363,10 @@ G2L["e5"]["Padding"] = UDim.new(0, 7);
 G2L["e5"]["SortOrder"] = Enum.SortOrder.LayoutOrder;
 G2L["e5"]["Wraps"] = true;
 
+
+
+UpdateBuildHint(229, TotalInstances, [[UIListLayout | UIListLayout]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.Frame.templatebtn
 G2L["e6"] = Instance.new("TextButton", G2L["e4"]);
@@ -2438,10 +3383,18 @@ G2L["e6"]["TextStrokeTransparency"] = 0.6;
 G2L["e6"]["Visible"] = false;
 
 
+
+UpdateBuildHint(230, TotalInstances, [[TextButton | templatebtn]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.Frame.templatebtn.UICorner
 G2L["e7"] = Instance.new("UICorner", G2L["e6"]);
 G2L["e7"]["CornerRadius"] = UDim.new(0, 5);
 
+
+
+UpdateBuildHint(231, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.Frame.templatebtn.UIStroke
 G2L["e8"] = Instance.new("UIStroke", G2L["e6"]);
@@ -2450,11 +3403,19 @@ G2L["e8"]["Thickness"] = 1.5;
 G2L["e8"]["Transparency"] = 0.4;
 
 
+
+UpdateBuildHint(232, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.dropdown template.Frame.Frame.templatebtn.UIGradient
 G2L["e9"] = Instance.new("UIGradient", G2L["e6"]);
 G2L["e9"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(0.542, Color3.fromRGB(255, 160, 162)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 G2L["e9"]["Rotation"] = 40;
 
+
+
+UpdateBuildHint(233, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3
 G2L["ea"] = Instance.new("Frame", G2L["91"]);
@@ -2468,6 +3429,10 @@ G2L["ea"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["ea"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(234, TotalInstances, [[Frame | jeje3]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.UIGradient
 G2L["eb"] = Instance.new("UIGradient", G2L["ea"]);
 G2L["eb"]["Offset"] = Vector2.new(0, 0.7);
@@ -2475,11 +3440,19 @@ G2L["eb"]["Rotation"] = 70;
 G2L["eb"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(235, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.UIStroke
 G2L["ec"] = Instance.new("UIStroke", G2L["ea"]);
 G2L["ec"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["ec"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(236, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.TextLabel
 G2L["ed"] = Instance.new("TextLabel", G2L["ea"]);
@@ -2499,6 +3472,10 @@ G2L["ed"]["TextWrapped"] = true;
 G2L["ed"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(237, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.toggle
 G2L["ee"] = Instance.new("TextButton", G2L["ea"]);
 G2L["ee"]["AutoButtonColor"] = false;
@@ -2514,10 +3491,18 @@ G2L["ee"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["ee"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(238, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.toggle.UICorner
 G2L["ef"] = Instance.new("UICorner", G2L["ee"]);
 G2L["ef"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(239, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.toggle.UIStroke
 G2L["f0"] = Instance.new("UIStroke", G2L["ee"]);
@@ -2526,10 +3511,18 @@ G2L["f0"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["f0"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(240, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.toggle.UIGradient
 G2L["f1"] = Instance.new("UIGradient", G2L["ee"]);
 G2L["f1"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(241, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.toggle.Frame
 G2L["f2"] = Instance.new("Frame", G2L["ee"]);
@@ -2540,10 +3533,18 @@ G2L["f2"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["f2"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(242, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.toggle.Frame.UICorner
 G2L["f3"] = Instance.new("UICorner", G2L["f2"]);
 G2L["f3"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(243, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.toggle.Frame.ImageLabel
 G2L["f4"] = Instance.new("ImageLabel", G2L["f2"]);
@@ -2557,6 +3558,10 @@ G2L["f4"]["ImageTransparency"] = 0.6;
 G2L["f4"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["f4"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(244, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje3.TextLabel1
 G2L["f5"] = Instance.new("TextLabel", G2L["ea"]);
@@ -2578,6 +3583,10 @@ G2L["f5"]["TextWrapped"] = true;
 G2L["f5"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(245, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2
 G2L["f6"] = Instance.new("Frame", G2L["91"]);
 G2L["f6"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -2590,6 +3599,10 @@ G2L["f6"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["f6"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(246, TotalInstances, [[Frame | jeje2]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.UIGradient
 G2L["f7"] = Instance.new("UIGradient", G2L["f6"]);
 G2L["f7"]["Offset"] = Vector2.new(0, 0.7);
@@ -2597,11 +3610,19 @@ G2L["f7"]["Rotation"] = 70;
 G2L["f7"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(247, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.UIStroke
 G2L["f8"] = Instance.new("UIStroke", G2L["f6"]);
 G2L["f8"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["f8"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(248, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.TextLabel
 G2L["f9"] = Instance.new("TextLabel", G2L["f6"]);
@@ -2621,6 +3642,10 @@ G2L["f9"]["TextWrapped"] = true;
 G2L["f9"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(249, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.toggle
 G2L["fa"] = Instance.new("TextButton", G2L["f6"]);
 G2L["fa"]["AutoButtonColor"] = false;
@@ -2636,10 +3661,18 @@ G2L["fa"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["fa"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(250, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.toggle.UICorner
 G2L["fb"] = Instance.new("UICorner", G2L["fa"]);
 G2L["fb"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(251, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.toggle.UIStroke
 G2L["fc"] = Instance.new("UIStroke", G2L["fa"]);
@@ -2648,10 +3681,18 @@ G2L["fc"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["fc"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(252, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.toggle.UIGradient
 G2L["fd"] = Instance.new("UIGradient", G2L["fa"]);
 G2L["fd"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(253, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.toggle.Frame
 G2L["fe"] = Instance.new("Frame", G2L["fa"]);
@@ -2662,10 +3703,18 @@ G2L["fe"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["fe"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(254, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.toggle.Frame.UICorner
 G2L["ff"] = Instance.new("UICorner", G2L["fe"]);
 G2L["ff"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(255, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.toggle.Frame.ImageLabel
 G2L["100"] = Instance.new("ImageLabel", G2L["fe"]);
@@ -2679,6 +3728,10 @@ G2L["100"]["ImageTransparency"] = 0.6;
 G2L["100"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["100"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(256, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje2.TextLabel1
 G2L["101"] = Instance.new("TextLabel", G2L["f6"]);
@@ -2700,6 +3753,10 @@ G2L["101"]["TextWrapped"] = true;
 G2L["101"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(257, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4
 G2L["102"] = Instance.new("Frame", G2L["91"]);
 G2L["102"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -2712,6 +3769,10 @@ G2L["102"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["102"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(258, TotalInstances, [[Frame | jeje4]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.UIGradient
 G2L["103"] = Instance.new("UIGradient", G2L["102"]);
 G2L["103"]["Offset"] = Vector2.new(0, 0.7);
@@ -2719,11 +3780,19 @@ G2L["103"]["Rotation"] = 70;
 G2L["103"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(259, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.UIStroke
 G2L["104"] = Instance.new("UIStroke", G2L["102"]);
 G2L["104"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["104"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(260, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.TextLabel
 G2L["105"] = Instance.new("TextLabel", G2L["102"]);
@@ -2743,6 +3812,10 @@ G2L["105"]["TextWrapped"] = true;
 G2L["105"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(261, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.toggle
 G2L["106"] = Instance.new("TextButton", G2L["102"]);
 G2L["106"]["AutoButtonColor"] = false;
@@ -2758,10 +3831,18 @@ G2L["106"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["106"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(262, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.toggle.UICorner
 G2L["107"] = Instance.new("UICorner", G2L["106"]);
 G2L["107"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(263, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.toggle.UIStroke
 G2L["108"] = Instance.new("UIStroke", G2L["106"]);
@@ -2770,10 +3851,18 @@ G2L["108"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["108"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(264, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.toggle.UIGradient
 G2L["109"] = Instance.new("UIGradient", G2L["106"]);
 G2L["109"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(265, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.toggle.Frame
 G2L["10a"] = Instance.new("Frame", G2L["106"]);
@@ -2784,10 +3873,18 @@ G2L["10a"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["10a"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(266, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.toggle.Frame.UICorner
 G2L["10b"] = Instance.new("UICorner", G2L["10a"]);
 G2L["10b"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(267, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.toggle.Frame.ImageLabel
 G2L["10c"] = Instance.new("ImageLabel", G2L["10a"]);
@@ -2801,6 +3898,10 @@ G2L["10c"]["ImageTransparency"] = 0.6;
 G2L["10c"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["10c"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(268, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje4.TextLabel1
 G2L["10d"] = Instance.new("TextLabel", G2L["102"]);
@@ -2822,6 +3923,10 @@ G2L["10d"]["TextWrapped"] = true;
 G2L["10d"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(269, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5
 G2L["10e"] = Instance.new("Frame", G2L["91"]);
 G2L["10e"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -2834,6 +3939,10 @@ G2L["10e"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["10e"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(270, TotalInstances, [[Frame | jeje5]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.UIGradient
 G2L["10f"] = Instance.new("UIGradient", G2L["10e"]);
 G2L["10f"]["Offset"] = Vector2.new(0, 0.7);
@@ -2841,11 +3950,19 @@ G2L["10f"]["Rotation"] = 70;
 G2L["10f"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(271, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.UIStroke
 G2L["110"] = Instance.new("UIStroke", G2L["10e"]);
 G2L["110"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["110"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(272, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.TextLabel
 G2L["111"] = Instance.new("TextLabel", G2L["10e"]);
@@ -2865,6 +3982,10 @@ G2L["111"]["TextWrapped"] = true;
 G2L["111"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(273, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.toggle
 G2L["112"] = Instance.new("TextButton", G2L["10e"]);
 G2L["112"]["AutoButtonColor"] = false;
@@ -2880,10 +4001,18 @@ G2L["112"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["112"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(274, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.toggle.UICorner
 G2L["113"] = Instance.new("UICorner", G2L["112"]);
 G2L["113"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(275, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.toggle.UIStroke
 G2L["114"] = Instance.new("UIStroke", G2L["112"]);
@@ -2892,10 +4021,18 @@ G2L["114"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["114"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(276, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.toggle.UIGradient
 G2L["115"] = Instance.new("UIGradient", G2L["112"]);
 G2L["115"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(277, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.toggle.Frame
 G2L["116"] = Instance.new("Frame", G2L["112"]);
@@ -2906,10 +4043,18 @@ G2L["116"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["116"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(278, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.toggle.Frame.UICorner
 G2L["117"] = Instance.new("UICorner", G2L["116"]);
 G2L["117"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(279, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.toggle.Frame.ImageLabel
 G2L["118"] = Instance.new("ImageLabel", G2L["116"]);
@@ -2923,6 +4068,10 @@ G2L["118"]["ImageTransparency"] = 0.6;
 G2L["118"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["118"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(280, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje5.TextLabel1
 G2L["119"] = Instance.new("TextLabel", G2L["10e"]);
@@ -2944,6 +4093,10 @@ G2L["119"]["TextWrapped"] = true;
 G2L["119"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(281, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6
 G2L["11a"] = Instance.new("Frame", G2L["91"]);
 G2L["11a"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -2956,6 +4109,10 @@ G2L["11a"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["11a"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(282, TotalInstances, [[Frame | jeje6]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.UIGradient
 G2L["11b"] = Instance.new("UIGradient", G2L["11a"]);
 G2L["11b"]["Offset"] = Vector2.new(0, 0.7);
@@ -2963,11 +4120,19 @@ G2L["11b"]["Rotation"] = 70;
 G2L["11b"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(283, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.UIStroke
 G2L["11c"] = Instance.new("UIStroke", G2L["11a"]);
 G2L["11c"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["11c"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(284, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.TextLabel
 G2L["11d"] = Instance.new("TextLabel", G2L["11a"]);
@@ -2987,6 +4152,10 @@ G2L["11d"]["TextWrapped"] = true;
 G2L["11d"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(285, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.toggle
 G2L["11e"] = Instance.new("TextButton", G2L["11a"]);
 G2L["11e"]["AutoButtonColor"] = false;
@@ -3002,10 +4171,18 @@ G2L["11e"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["11e"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(286, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.toggle.UICorner
 G2L["11f"] = Instance.new("UICorner", G2L["11e"]);
 G2L["11f"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(287, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.toggle.UIStroke
 G2L["120"] = Instance.new("UIStroke", G2L["11e"]);
@@ -3014,10 +4191,18 @@ G2L["120"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["120"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(288, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.toggle.UIGradient
 G2L["121"] = Instance.new("UIGradient", G2L["11e"]);
 G2L["121"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(289, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.toggle.Frame
 G2L["122"] = Instance.new("Frame", G2L["11e"]);
@@ -3028,10 +4213,18 @@ G2L["122"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["122"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(290, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.toggle.Frame.UICorner
 G2L["123"] = Instance.new("UICorner", G2L["122"]);
 G2L["123"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(291, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.toggle.Frame.ImageLabel
 G2L["124"] = Instance.new("ImageLabel", G2L["122"]);
@@ -3045,6 +4238,10 @@ G2L["124"]["ImageTransparency"] = 0.6;
 G2L["124"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["124"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(292, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje6.TextLabel1
 G2L["125"] = Instance.new("TextLabel", G2L["11a"]);
@@ -3066,6 +4263,10 @@ G2L["125"]["TextWrapped"] = true;
 G2L["125"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(293, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9
 G2L["126"] = Instance.new("Frame", G2L["91"]);
 G2L["126"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -3078,6 +4279,10 @@ G2L["126"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["126"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(294, TotalInstances, [[Frame | jeje9]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.UIGradient
 G2L["127"] = Instance.new("UIGradient", G2L["126"]);
 G2L["127"]["Offset"] = Vector2.new(0, 0.7);
@@ -3085,11 +4290,19 @@ G2L["127"]["Rotation"] = 70;
 G2L["127"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(295, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.UIStroke
 G2L["128"] = Instance.new("UIStroke", G2L["126"]);
 G2L["128"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["128"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(296, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.TextLabel
 G2L["129"] = Instance.new("TextLabel", G2L["126"]);
@@ -3109,6 +4322,10 @@ G2L["129"]["TextWrapped"] = true;
 G2L["129"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(297, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.toggle
 G2L["12a"] = Instance.new("TextButton", G2L["126"]);
 G2L["12a"]["AutoButtonColor"] = false;
@@ -3124,10 +4341,18 @@ G2L["12a"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["12a"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(298, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.toggle.UICorner
 G2L["12b"] = Instance.new("UICorner", G2L["12a"]);
 G2L["12b"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(299, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.toggle.UIStroke
 G2L["12c"] = Instance.new("UIStroke", G2L["12a"]);
@@ -3136,10 +4361,18 @@ G2L["12c"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["12c"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(300, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.toggle.UIGradient
 G2L["12d"] = Instance.new("UIGradient", G2L["12a"]);
 G2L["12d"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(301, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.toggle.Frame
 G2L["12e"] = Instance.new("Frame", G2L["12a"]);
@@ -3150,10 +4383,18 @@ G2L["12e"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["12e"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(302, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.toggle.Frame.UICorner
 G2L["12f"] = Instance.new("UICorner", G2L["12e"]);
 G2L["12f"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(303, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.toggle.Frame.ImageLabel
 G2L["130"] = Instance.new("ImageLabel", G2L["12e"]);
@@ -3167,6 +4408,10 @@ G2L["130"]["ImageTransparency"] = 0.6;
 G2L["130"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["130"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(304, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje9.TextLabel1
 G2L["131"] = Instance.new("TextLabel", G2L["126"]);
@@ -3188,6 +4433,10 @@ G2L["131"]["TextWrapped"] = true;
 G2L["131"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(305, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10
 G2L["132"] = Instance.new("Frame", G2L["91"]);
 G2L["132"]["BackgroundColor3"] = Color3.fromRGB(120, 255, 170);
@@ -3200,6 +4449,10 @@ G2L["132"]["Position"] = UDim2.new(0.03333, 0, 0.168, 0);
 G2L["132"]["Size"] = UDim2.new(0, 281, 0, 26);
 
 
+
+UpdateBuildHint(306, TotalInstances, [[Frame | jeje10]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.UIGradient
 G2L["133"] = Instance.new("UIGradient", G2L["132"]);
 G2L["133"]["Offset"] = Vector2.new(0, 0.7);
@@ -3207,11 +4460,19 @@ G2L["133"]["Rotation"] = 70;
 G2L["133"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.185, 0.90625), NumberSequenceKeypoint.new(0.414, 0.7875), NumberSequenceKeypoint.new(0.674, 0.79375), NumberSequenceKeypoint.new(0.886, 0.9), NumberSequenceKeypoint.new(1.000, 1)};
 
 
+
+UpdateBuildHint(307, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.UIStroke
 G2L["134"] = Instance.new("UIStroke", G2L["132"]);
 G2L["134"]["Color"] = Color3.fromRGB(0, 255, 72);
 G2L["134"]["Transparency"] = 0.77;
 
+
+
+UpdateBuildHint(308, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.TextLabel
 G2L["135"] = Instance.new("TextLabel", G2L["132"]);
@@ -3231,6 +4492,10 @@ G2L["135"]["TextWrapped"] = true;
 G2L["135"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(309, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.toggle
 G2L["136"] = Instance.new("TextButton", G2L["132"]);
 G2L["136"]["AutoButtonColor"] = false;
@@ -3246,10 +4511,18 @@ G2L["136"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
 G2L["136"]["TextSize"] = 14;
 
 
+
+UpdateBuildHint(310, TotalInstances, [[TextButton | toggle]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.toggle.UICorner
 G2L["137"] = Instance.new("UICorner", G2L["136"]);
 G2L["137"]["CornerRadius"] = UDim.new(0, 30);
 
+
+
+UpdateBuildHint(311, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.toggle.UIStroke
 G2L["138"] = Instance.new("UIStroke", G2L["136"]);
@@ -3258,10 +4531,18 @@ G2L["138"]["Color"] = Color3.fromRGB(0, 157, 18);
 G2L["138"]["Transparency"] = 0.45;
 
 
+
+UpdateBuildHint(312, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.toggle.UIGradient
 G2L["139"] = Instance.new("UIGradient", G2L["136"]);
 G2L["139"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(84, 84, 84)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 
+
+
+UpdateBuildHint(313, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.toggle.Frame
 G2L["13a"] = Instance.new("Frame", G2L["136"]);
@@ -3272,10 +4553,18 @@ G2L["13a"]["Position"] = UDim2.new(0, 35, -0.045, 0);
 G2L["13a"]["Size"] = UDim2.new(0, 21, 0, 22);
 
 
+
+UpdateBuildHint(314, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.toggle.Frame.UICorner
 G2L["13b"] = Instance.new("UICorner", G2L["13a"]);
 G2L["13b"]["CornerRadius"] = UDim.new(0, 100);
 
+
+
+UpdateBuildHint(315, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.toggle.Frame.ImageLabel
 G2L["13c"] = Instance.new("ImageLabel", G2L["13a"]);
@@ -3289,6 +4578,10 @@ G2L["13c"]["ImageTransparency"] = 0.6;
 G2L["13c"]["Position"] = UDim2.new(-3.71996, 0, -2.66364, 0);
 G2L["13c"]["Size"] = UDim2.new(0, 177, 0, 138);
 
+
+
+UpdateBuildHint(316, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.jeje10.TextLabel1
 G2L["13d"] = Instance.new("TextLabel", G2L["132"]);
@@ -3310,6 +4603,10 @@ G2L["13d"]["TextWrapped"] = true;
 G2L["13d"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(317, TotalInstances, [[TextLabel | TextLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame
 G2L["13e"] = Instance.new("Frame", G2L["91"]);
 G2L["13e"]["BackgroundColor3"] = Color3.fromRGB(0, 255, 60);
@@ -3321,10 +4618,18 @@ G2L["13e"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["13e"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(318, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame.UIGradient
 G2L["13f"] = Instance.new("UIGradient", G2L["13e"]);
 G2L["13f"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(319, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame
 G2L["140"] = Instance.new("Frame", G2L["91"]);
@@ -3337,10 +4642,18 @@ G2L["140"]["Position"] = UDim2.new(0.33221, 0, 0.228, 0);
 G2L["140"]["Size"] = UDim2.new(0, 281, 0, -2);
 
 
+
+UpdateBuildHint(320, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame.UIGradient
 G2L["141"] = Instance.new("UIGradient", G2L["140"]);
 G2L["141"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 1), NumberSequenceKeypoint.new(0.500, 0), NumberSequenceKeypoint.new(1.000, 1)};
 
+
+
+UpdateBuildHint(321, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel
 G2L["142"] = Instance.new("TextLabel", G2L["91"]);
@@ -3359,6 +4672,10 @@ G2L["142"]["TextSize"] = 14;
 G2L["142"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(322, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel.ImageLabel
 G2L["143"] = Instance.new("ImageLabel", G2L["142"]);
 G2L["143"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -3372,6 +4689,10 @@ G2L["143"]["Position"] = UDim2.new(-0.30233, 0, -1.07692, 0);
 G2L["143"]["Size"] = UDim2.new(0, 417, 0, 82);
 
 
+
+UpdateBuildHint(323, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel.UIStroke
 G2L["144"] = Instance.new("UIStroke", G2L["142"]);
 G2L["144"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -3380,6 +4701,10 @@ G2L["144"]["Color"] = Color3.fromRGB(0, 93, 34);
 G2L["144"]["Thickness"] = 2;
 G2L["144"]["Transparency"] = 0.7;
 
+
+
+UpdateBuildHint(324, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel
 G2L["145"] = Instance.new("TextLabel", G2L["91"]);
@@ -3398,6 +4723,10 @@ G2L["145"]["TextSize"] = 14;
 G2L["145"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(325, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel.ImageLabel
 G2L["146"] = Instance.new("ImageLabel", G2L["145"]);
 G2L["146"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -3411,6 +4740,10 @@ G2L["146"]["Position"] = UDim2.new(-0.30233, 0, -1.07692, 0);
 G2L["146"]["Size"] = UDim2.new(0, 417, 0, 82);
 
 
+
+UpdateBuildHint(326, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel.UIStroke
 G2L["147"] = Instance.new("UIStroke", G2L["145"]);
 G2L["147"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -3419,6 +4752,10 @@ G2L["147"]["Color"] = Color3.fromRGB(0, 93, 34);
 G2L["147"]["Thickness"] = 2;
 G2L["147"]["Transparency"] = 0.7;
 
+
+
+UpdateBuildHint(327, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel
 G2L["148"] = Instance.new("TextLabel", G2L["91"]);
@@ -3436,6 +4773,10 @@ G2L["148"]["TextSize"] = 14;
 G2L["148"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(328, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel.ImageLabel
 G2L["149"] = Instance.new("ImageLabel", G2L["148"]);
 G2L["149"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -3449,6 +4790,10 @@ G2L["149"]["Position"] = UDim2.new(-0.30233, 0, -1.07692, 0);
 G2L["149"]["Size"] = UDim2.new(0, 417, 0, 82);
 
 
+
+UpdateBuildHint(329, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.TextLabel.UIStroke
 G2L["14a"] = Instance.new("UIStroke", G2L["148"]);
 G2L["14a"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -3457,6 +4802,10 @@ G2L["14a"]["Color"] = Color3.fromRGB(0, 93, 34);
 G2L["14a"]["Thickness"] = 2;
 G2L["14a"]["Transparency"] = 0.7;
 
+
+
+UpdateBuildHint(330, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas
 G2L["14b"] = Instance.new("TextLabel", G2L["91"]);
@@ -3475,16 +4824,28 @@ G2L["14b"]["TextSize"] = 14;
 G2L["14b"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(331, TotalInstances, [[TextLabel | asddas]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas.UIGradient
 G2L["14c"] = Instance.new("UIGradient", G2L["14b"]);
 G2L["14c"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(108, 108, 108))};
 G2L["14c"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(332, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas.UIStroke
 G2L["14d"] = Instance.new("UIStroke", G2L["14b"]);
 
 
+
+
+UpdateBuildHint(333, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas
 G2L["14e"] = Instance.new("TextLabel", G2L["91"]);
@@ -3504,16 +4865,28 @@ G2L["14e"]["TextSize"] = 14;
 G2L["14e"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(334, TotalInstances, [[TextLabel | asddas]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas.UIGradient
 G2L["14f"] = Instance.new("UIGradient", G2L["14e"]);
 G2L["14f"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(108, 108, 108))};
 G2L["14f"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(335, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas.UIStroke
 G2L["150"] = Instance.new("UIStroke", G2L["14e"]);
 
 
+
+
+UpdateBuildHint(336, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas
 G2L["151"] = Instance.new("TextLabel", G2L["91"]);
@@ -3533,16 +4906,28 @@ G2L["151"]["TextSize"] = 14;
 G2L["151"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(337, TotalInstances, [[TextLabel | asddas]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas.UIGradient
 G2L["152"] = Instance.new("UIGradient", G2L["151"]);
 G2L["152"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(108, 108, 108))};
 G2L["152"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(338, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.asddas.UIStroke
 G2L["153"] = Instance.new("UIStroke", G2L["151"]);
 
 
+
+
+UpdateBuildHint(339, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ScrollingFrame1.Frame3500
 G2L["154"] = Instance.new("Frame", G2L["91"]);
@@ -3555,6 +4940,10 @@ G2L["154"]["Name"] = [[Frame3500]];
 G2L["154"]["Position"] = UDim2.new(0.26846, 0, 0, 0);
 G2L["154"]["Size"] = UDim2.new(0, 138, 0, 0);
 
+
+
+UpdateBuildHint(340, TotalInstances, [[Frame | Frame3500]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ChangeFrame
 G2L["155"] = Instance.new("Frame", G2L["15"]);
@@ -3569,6 +4958,10 @@ G2L["155"]["Size"] = UDim2.new(1, 0, 0.936, 0);
 G2L["155"]["Visible"] = false;
 
 
+
+UpdateBuildHint(341, TotalInstances, [[Frame | ChangeFrame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ChangeFrame.Frame
 G2L["156"] = Instance.new("Frame", G2L["155"]);
 G2L["156"]["BackgroundColor3"] = Color3.fromRGB(0, 255, 0);
@@ -3579,6 +4972,10 @@ G2L["156"]["Position"] = UDim2.new(0.04, 0, 0.02554, 0);
 G2L["156"]["Size"] = UDim2.new(0, 8, 0, 99);
 
 
+
+UpdateBuildHint(342, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ChangeFrame.Frame
 G2L["157"] = Instance.new("Frame", G2L["155"]);
 G2L["157"]["BackgroundColor3"] = Color3.fromRGB(0, 255, 0);
@@ -3588,6 +4985,10 @@ G2L["157"]["BorderSizePixel"] = 0;
 G2L["157"]["Position"] = UDim2.new(0.04, 0, 0.02554, 0);
 G2L["157"]["Size"] = UDim2.new(0, 82, 0, 6);
 
+
+
+UpdateBuildHint(343, TotalInstances, [[Frame | Frame]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.main-bottom.ChangeFrame.Frame
 G2L["158"] = Instance.new("Frame", G2L["155"]);
@@ -3600,6 +5001,10 @@ G2L["158"]["Rotation"] = 90;
 G2L["158"]["Size"] = UDim2.new(0, 82, 0, 6);
 
 
+
+UpdateBuildHint(344, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.main-bottom.ChangeFrame.Frame
 G2L["159"] = Instance.new("Frame", G2L["155"]);
 G2L["159"]["BackgroundColor3"] = Color3.fromRGB(0, 255, 0);
@@ -3610,6 +5015,10 @@ G2L["159"]["Position"] = UDim2.new(0.78, 0, 0.74776, 0);
 G2L["159"]["Rotation"] = 90;
 G2L["159"]["Size"] = UDim2.new(0, 8, 0, 99);
 
+
+
+UpdateBuildHint(345, TotalInstances, [[Frame | Frame]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.CursorGlow
 G2L["15a"] = Instance.new("ImageLabel", G2L["1"]);
@@ -3628,6 +5037,10 @@ G2L["15a"]["Visible"] = false;
 G2L["15a"]["ZIndex"] = 51515;
 
 
+
+UpdateBuildHint(346, TotalInstances, [[ImageLabel | CursorGlow]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center
 G2L["15b"] = Instance.new("Frame", G2L["1"]);
 G2L["15b"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -3638,6 +5051,10 @@ G2L["15b"]["Name"] = [[notify-center]];
 G2L["15b"]["Position"] = UDim2.new(0.67684, 0, 0.01273, 0);
 G2L["15b"]["Size"] = UDim2.new(0.3114, 0, 0.97171, 0);
 
+
+
+UpdateBuildHint(347, TotalInstances, [[Frame | notify-center]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template
 G2L["15c"] = Instance.new("Frame", G2L["15b"]);
@@ -3650,6 +5067,10 @@ G2L["15c"]["Position"] = UDim2.new(0, 0, 0.879, 0);
 G2L["15c"]["Size"] = UDim2.new(0.99801, 0, 0.12082, 0);
 G2L["15c"]["Visible"] = false;
 
+
+
+UpdateBuildHint(348, TotalInstances, [[Frame | notify-template]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template.ImageLabel
 G2L["15d"] = Instance.new("ImageLabel", G2L["15c"]);
@@ -3664,6 +5085,10 @@ G2L["15d"]["Position"] = UDim2.new(-0.77411, 0, -0.22588, 0);
 G2L["15d"]["Size"] = UDim2.new(2.54259, 0, 0.50602, 0);
 
 
+
+UpdateBuildHint(349, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.notify-template.ImageLabel
 G2L["15e"] = Instance.new("ImageLabel", G2L["15c"]);
 G2L["15e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -3676,6 +5101,10 @@ G2L["15e"]["ImageTransparency"] = 0.77;
 G2L["15e"]["Position"] = UDim2.new(-0.77411, 0, -0.0813, 0);
 G2L["15e"]["Size"] = UDim2.new(2.54259, 0, 0.21687, 0);
 
+
+
+UpdateBuildHint(350, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template.ImageLabel
 G2L["15f"] = Instance.new("ImageLabel", G2L["15c"]);
@@ -3690,12 +5119,20 @@ G2L["15f"]["Rotation"] = 180;
 G2L["15f"]["Size"] = UDim2.new(1, 0, 1, 0);
 
 
+
+UpdateBuildHint(351, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.notify-template.ImageLabel.White Fade
 G2L["160"] = Instance.new("Decal", G2L["15f"]);
 G2L["160"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["160"]["Name"] = [[White Fade]];
 G2L["160"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(352, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template.Frame1
 G2L["161"] = Instance.new("Frame", G2L["15c"]);
@@ -3707,6 +5144,10 @@ G2L["161"]["Name"] = [[Frame1]];
 G2L["161"]["Position"] = UDim2.new(0.7571, 0, 0.59181, 0);
 G2L["161"]["Size"] = UDim2.new(0.05363, 0, 0.20482, 0);
 
+
+
+UpdateBuildHint(353, TotalInstances, [[Frame | Frame1]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template.Frame1.ImageLabel
 G2L["162"] = Instance.new("ImageLabel", G2L["161"]);
@@ -3721,6 +5162,10 @@ G2L["162"]["Position"] = UDim2.new(-1.66113, 0, -2.25187, 0);
 G2L["162"]["Size"] = UDim2.new(4.23529, 0, 5.41176, 0);
 
 
+
+UpdateBuildHint(354, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.notify-template.Frame2
 G2L["163"] = Instance.new("Frame", G2L["15c"]);
 G2L["163"]["BackgroundColor3"] = Color3.fromRGB(0, 255, 8);
@@ -3731,6 +5176,10 @@ G2L["163"]["Name"] = [[Frame2]];
 G2L["163"]["Position"] = UDim2.new(0.89274, 0, 0.27855, 0);
 G2L["163"]["Size"] = UDim2.new(0.05363, 0, 0.20482, 0);
 
+
+
+UpdateBuildHint(355, TotalInstances, [[Frame | Frame2]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template.Frame2.ImageLabel
 G2L["164"] = Instance.new("ImageLabel", G2L["163"]);
@@ -3744,6 +5193,10 @@ G2L["164"]["ImageTransparency"] = 0.8;
 G2L["164"]["Position"] = UDim2.new(-1.66113, 0, -2.25187, 0);
 G2L["164"]["Size"] = UDim2.new(4.23529, 0, 5.41176, 0);
 
+
+
+UpdateBuildHint(356, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template.TextLabel
 G2L["165"] = Instance.new("TextLabel", G2L["15c"]);
@@ -3764,6 +5217,10 @@ G2L["165"]["TextWrapped"] = true;
 G2L["165"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(357, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.notify-template.TextLabel.ImageLabel
 G2L["166"] = Instance.new("ImageLabel", G2L["165"]);
 G2L["166"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -3776,6 +5233,10 @@ G2L["166"]["ImageTransparency"] = 0.6;
 G2L["166"]["Position"] = UDim2.new(0.60607, 0, -0.5, 0);
 G2L["166"]["Size"] = UDim2.new(0.39271, 0, 2.16667, 0);
 
+
+
+UpdateBuildHint(358, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template.tick
 G2L["167"] = Instance.new("TextLabel", G2L["15c"]);
@@ -3797,6 +5258,10 @@ G2L["167"]["TextWrapped"] = true;
 G2L["167"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(359, TotalInstances, [[TextLabel | tick]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.notify-template.UIStroke
 G2L["168"] = Instance.new("UIStroke", G2L["15c"]);
 G2L["168"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -3805,10 +5270,18 @@ G2L["168"]["Thickness"] = 2;
 G2L["168"]["Transparency"] = 0.3;
 
 
+
+UpdateBuildHint(360, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.notify-template.UIStroke.UIGradient
 G2L["169"] = Instance.new("UIGradient", G2L["168"]);
 G2L["169"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(0, 0, 0)), ColorSequenceKeypoint.new(0.500, Color3.fromRGB(13, 255, 0)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 
+
+
+UpdateBuildHint(361, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.notify-template.maintext
 G2L["16a"] = Instance.new("TextLabel", G2L["15c"]);
@@ -3830,11 +5303,19 @@ G2L["16a"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 G2L["16a"]["TextYAlignment"] = Enum.TextYAlignment.Top;
 
 
+
+UpdateBuildHint(362, TotalInstances, [[TextLabel | maintext]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.notify-template.maintext.UIGradient
 G2L["16b"] = Instance.new("UIGradient", G2L["16a"]);
 G2L["16b"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(0.363, Color3.fromRGB(251, 255, 251)), ColorSequenceKeypoint.new(0.500, Color3.fromRGB(133, 255, 114)), ColorSequenceKeypoint.new(0.592, Color3.fromRGB(251, 255, 251)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 G2L["16b"]["Rotation"] = 85;
 
+
+
+UpdateBuildHint(363, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template
 G2L["16c"] = Instance.new("Frame", G2L["15b"]);
@@ -3847,6 +5328,10 @@ G2L["16c"]["Position"] = UDim2.new(0, 0, 0.879, 0);
 G2L["16c"]["Size"] = UDim2.new(0.99801, 0, 0.12082, 0);
 G2L["16c"]["Visible"] = false;
 
+
+
+UpdateBuildHint(364, TotalInstances, [[Frame | error-notify-template]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.ImageLabel
 G2L["16d"] = Instance.new("ImageLabel", G2L["16c"]);
@@ -3861,6 +5346,10 @@ G2L["16d"]["Position"] = UDim2.new(-0.77411, 0, -0.22588, 0);
 G2L["16d"]["Size"] = UDim2.new(2.54259, 0, 0.50602, 0);
 
 
+
+UpdateBuildHint(365, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.error-notify-template.ImageLabel
 G2L["16e"] = Instance.new("ImageLabel", G2L["16c"]);
 G2L["16e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -3873,6 +5362,10 @@ G2L["16e"]["ImageTransparency"] = 0.77;
 G2L["16e"]["Position"] = UDim2.new(-0.77411, 0, -0.0813, 0);
 G2L["16e"]["Size"] = UDim2.new(2.54259, 0, 0.21687, 0);
 
+
+
+UpdateBuildHint(366, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.ImageLabel
 G2L["16f"] = Instance.new("ImageLabel", G2L["16c"]);
@@ -3887,12 +5380,20 @@ G2L["16f"]["Rotation"] = 180;
 G2L["16f"]["Size"] = UDim2.new(1, 0, 1, 0);
 
 
+
+UpdateBuildHint(367, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.error-notify-template.ImageLabel.White Fade
 G2L["170"] = Instance.new("Decal", G2L["16f"]);
 G2L["170"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["170"]["Name"] = [[White Fade]];
 G2L["170"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(368, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.Frame1
 G2L["171"] = Instance.new("Frame", G2L["16c"]);
@@ -3904,6 +5405,10 @@ G2L["171"]["Name"] = [[Frame1]];
 G2L["171"]["Position"] = UDim2.new(0.7571, 0, 0.59181, 0);
 G2L["171"]["Size"] = UDim2.new(0.05363, 0, 0.20482, 0);
 
+
+
+UpdateBuildHint(369, TotalInstances, [[Frame | Frame1]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.Frame1.ImageLabel
 G2L["172"] = Instance.new("ImageLabel", G2L["171"]);
@@ -3918,6 +5423,10 @@ G2L["172"]["Position"] = UDim2.new(-1.66113, 0, -2.25187, 0);
 G2L["172"]["Size"] = UDim2.new(4.23529, 0, 5.41176, 0);
 
 
+
+UpdateBuildHint(370, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.error-notify-template.Frame2
 G2L["173"] = Instance.new("Frame", G2L["16c"]);
 G2L["173"]["BackgroundColor3"] = Color3.fromRGB(255, 0, 4);
@@ -3928,6 +5437,10 @@ G2L["173"]["Name"] = [[Frame2]];
 G2L["173"]["Position"] = UDim2.new(0.89274, 0, 0.27855, 0);
 G2L["173"]["Size"] = UDim2.new(0.05363, 0, 0.20482, 0);
 
+
+
+UpdateBuildHint(371, TotalInstances, [[Frame | Frame2]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.Frame2.ImageLabel
 G2L["174"] = Instance.new("ImageLabel", G2L["173"]);
@@ -3941,6 +5454,10 @@ G2L["174"]["ImageTransparency"] = 0.8;
 G2L["174"]["Position"] = UDim2.new(-1.66113, 0, -2.25187, 0);
 G2L["174"]["Size"] = UDim2.new(4.23529, 0, 5.41176, 0);
 
+
+
+UpdateBuildHint(372, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.TextLabel
 G2L["175"] = Instance.new("TextLabel", G2L["16c"]);
@@ -3961,6 +5478,10 @@ G2L["175"]["TextWrapped"] = true;
 G2L["175"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(373, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.error-notify-template.TextLabel.ImageLabel
 G2L["176"] = Instance.new("ImageLabel", G2L["175"]);
 G2L["176"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -3973,6 +5494,10 @@ G2L["176"]["ImageTransparency"] = 0.6;
 G2L["176"]["Position"] = UDim2.new(0.60607, 0, -0.5, 0);
 G2L["176"]["Size"] = UDim2.new(0.39271, 0, 2.16667, 0);
 
+
+
+UpdateBuildHint(374, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.tick
 G2L["177"] = Instance.new("TextLabel", G2L["16c"]);
@@ -3994,6 +5519,10 @@ G2L["177"]["TextWrapped"] = true;
 G2L["177"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(375, TotalInstances, [[TextLabel | tick]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.error-notify-template.UIStroke
 G2L["178"] = Instance.new("UIStroke", G2L["16c"]);
 G2L["178"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -4002,10 +5531,18 @@ G2L["178"]["Thickness"] = 2;
 G2L["178"]["Transparency"] = 0.3;
 
 
+
+UpdateBuildHint(376, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.error-notify-template.UIStroke.UIGradient
 G2L["179"] = Instance.new("UIGradient", G2L["178"]);
 G2L["179"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(0, 0, 0)), ColorSequenceKeypoint.new(0.500, Color3.fromRGB(255, 0, 4)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 
+
+
+UpdateBuildHint(377, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.maintext
 G2L["17a"] = Instance.new("TextLabel", G2L["16c"]);
@@ -4027,11 +5564,19 @@ G2L["17a"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 G2L["17a"]["TextYAlignment"] = Enum.TextYAlignment.Top;
 
 
+
+UpdateBuildHint(378, TotalInstances, [[TextLabel | maintext]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.error-notify-template.maintext.UIGradient
 G2L["17b"] = Instance.new("UIGradient", G2L["17a"]);
 G2L["17b"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(0.363, Color3.fromRGB(251, 255, 251)), ColorSequenceKeypoint.new(0.500, Color3.fromRGB(255, 115, 117)), ColorSequenceKeypoint.new(0.592, Color3.fromRGB(251, 255, 251)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 G2L["17b"]["Rotation"] = 85;
 
+
+
+UpdateBuildHint(379, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.error-notify-template.ImageLabel
 G2L["17c"] = Instance.new("ImageLabel", G2L["16c"]);
@@ -4047,12 +5592,20 @@ G2L["17c"]["Size"] = UDim2.new(0.24887, 0, 0.96659, 0);
 G2L["17c"]["ZIndex"] = -111;
 
 
+
+UpdateBuildHint(380, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.error-notify-template.ImageLabel.Oii
 G2L["17d"] = Instance.new("Decal", G2L["17c"]);
 G2L["17d"]["ColorMap"] = [[rbxassetid://105537851469766]];
 G2L["17d"]["Name"] = [[Oii]];
 G2L["17d"]["Texture"] = [[rbxassetid://105537851469766]];
 
+
+
+UpdateBuildHint(381, TotalInstances, [[Decal | Oii]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template
 G2L["17e"] = Instance.new("Frame", G2L["15b"]);
@@ -4065,6 +5618,10 @@ G2L["17e"]["Position"] = UDim2.new(0, 0, 0.879, 0);
 G2L["17e"]["Size"] = UDim2.new(0.99801, 0, 0.12082, 0);
 G2L["17e"]["Visible"] = false;
 
+
+
+UpdateBuildHint(382, TotalInstances, [[Frame | warn-notify-template]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.ImageLabel
 G2L["17f"] = Instance.new("ImageLabel", G2L["17e"]);
@@ -4079,6 +5636,10 @@ G2L["17f"]["Position"] = UDim2.new(-0.77411, 0, -0.22588, 0);
 G2L["17f"]["Size"] = UDim2.new(2.54259, 0, 0.50602, 0);
 
 
+
+UpdateBuildHint(383, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.ImageLabel
 G2L["180"] = Instance.new("ImageLabel", G2L["17e"]);
 G2L["180"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -4091,6 +5652,10 @@ G2L["180"]["ImageTransparency"] = 0.77;
 G2L["180"]["Position"] = UDim2.new(-0.77411, 0, -0.0813, 0);
 G2L["180"]["Size"] = UDim2.new(2.54259, 0, 0.21687, 0);
 
+
+
+UpdateBuildHint(384, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.ImageLabel
 G2L["181"] = Instance.new("ImageLabel", G2L["17e"]);
@@ -4105,12 +5670,20 @@ G2L["181"]["Rotation"] = 180;
 G2L["181"]["Size"] = UDim2.new(1, 0, 1, 0);
 
 
+
+UpdateBuildHint(385, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.ImageLabel.White Fade
 G2L["182"] = Instance.new("Decal", G2L["181"]);
 G2L["182"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["182"]["Name"] = [[White Fade]];
 G2L["182"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(386, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.Frame1
 G2L["183"] = Instance.new("Frame", G2L["17e"]);
@@ -4122,6 +5695,10 @@ G2L["183"]["Name"] = [[Frame1]];
 G2L["183"]["Position"] = UDim2.new(0.7571, 0, 0.59181, 0);
 G2L["183"]["Size"] = UDim2.new(0.05363, 0, 0.20482, 0);
 
+
+
+UpdateBuildHint(387, TotalInstances, [[Frame | Frame1]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.Frame1.ImageLabel
 G2L["184"] = Instance.new("ImageLabel", G2L["183"]);
@@ -4136,6 +5713,10 @@ G2L["184"]["Position"] = UDim2.new(-1.66113, 0, -2.25187, 0);
 G2L["184"]["Size"] = UDim2.new(4.23529, 0, 5.41176, 0);
 
 
+
+UpdateBuildHint(388, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.Frame2
 G2L["185"] = Instance.new("Frame", G2L["17e"]);
 G2L["185"]["BackgroundColor3"] = Color3.fromRGB(255, 183, 0);
@@ -4146,6 +5727,10 @@ G2L["185"]["Name"] = [[Frame2]];
 G2L["185"]["Position"] = UDim2.new(0.89274, 0, 0.27855, 0);
 G2L["185"]["Size"] = UDim2.new(0.05363, 0, 0.20482, 0);
 
+
+
+UpdateBuildHint(389, TotalInstances, [[Frame | Frame2]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.Frame2.ImageLabel
 G2L["186"] = Instance.new("ImageLabel", G2L["185"]);
@@ -4159,6 +5744,10 @@ G2L["186"]["ImageTransparency"] = 0.8;
 G2L["186"]["Position"] = UDim2.new(-1.66113, 0, -2.25187, 0);
 G2L["186"]["Size"] = UDim2.new(4.23529, 0, 5.41176, 0);
 
+
+
+UpdateBuildHint(390, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.TextLabel
 G2L["187"] = Instance.new("TextLabel", G2L["17e"]);
@@ -4179,6 +5768,10 @@ G2L["187"]["TextWrapped"] = true;
 G2L["187"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 
 
+
+UpdateBuildHint(391, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.TextLabel.ImageLabel
 G2L["188"] = Instance.new("ImageLabel", G2L["187"]);
 G2L["188"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -4191,6 +5784,10 @@ G2L["188"]["ImageTransparency"] = 0.6;
 G2L["188"]["Position"] = UDim2.new(0.60607, 0, -0.5, 0);
 G2L["188"]["Size"] = UDim2.new(0.39271, 0, 2.16667, 0);
 
+
+
+UpdateBuildHint(392, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.tick
 G2L["189"] = Instance.new("TextLabel", G2L["17e"]);
@@ -4212,6 +5809,10 @@ G2L["189"]["TextWrapped"] = true;
 G2L["189"]["TextXAlignment"] = Enum.TextXAlignment.Right;
 
 
+
+UpdateBuildHint(393, TotalInstances, [[TextLabel | tick]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.UIStroke
 G2L["18a"] = Instance.new("UIStroke", G2L["17e"]);
 G2L["18a"]["ApplyStrokeMode"] = Enum.ApplyStrokeMode.Border;
@@ -4220,10 +5821,18 @@ G2L["18a"]["Thickness"] = 2;
 G2L["18a"]["Transparency"] = 0.3;
 
 
+
+UpdateBuildHint(394, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.UIStroke.UIGradient
 G2L["18b"] = Instance.new("UIGradient", G2L["18a"]);
 G2L["18b"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(0, 0, 0)), ColorSequenceKeypoint.new(0.500, Color3.fromRGB(255, 204, 0)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 
+
+
+UpdateBuildHint(395, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.maintext
 G2L["18c"] = Instance.new("TextLabel", G2L["17e"]);
@@ -4245,11 +5854,19 @@ G2L["18c"]["TextXAlignment"] = Enum.TextXAlignment.Left;
 G2L["18c"]["TextYAlignment"] = Enum.TextYAlignment.Top;
 
 
+
+UpdateBuildHint(396, TotalInstances, [[TextLabel | maintext]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.maintext.UIGradient
 G2L["18d"] = Instance.new("UIGradient", G2L["18c"]);
 G2L["18d"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(0.363, Color3.fromRGB(251, 255, 251)), ColorSequenceKeypoint.new(0.500, Color3.fromRGB(255, 183, 111)), ColorSequenceKeypoint.new(0.592, Color3.fromRGB(251, 255, 251)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(255, 255, 255))};
 G2L["18d"]["Rotation"] = 85;
 
+
+
+UpdateBuildHint(397, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.maintext.Question Mark w Transparency
 G2L["18e"] = Instance.new("Decal", G2L["18c"]);
@@ -4257,6 +5874,10 @@ G2L["18e"]["ColorMap"] = [[rbxassetid://5042052135]];
 G2L["18e"]["Name"] = [[Question Mark w Transparency]];
 G2L["18e"]["Texture"] = [[rbxassetid://5042052135]];
 
+
+
+UpdateBuildHint(398, TotalInstances, [[Decal | Question Mark w Transparency]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.ImageLabel
 G2L["18f"] = Instance.new("ImageLabel", G2L["17e"]);
@@ -4272,6 +5893,10 @@ G2L["18f"]["Size"] = UDim2.new(0.24887, 0, 0.96659, 0);
 G2L["18f"]["ZIndex"] = -111;
 
 
+
+UpdateBuildHint(399, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.notify-center.warn-notify-template.ImageLabel.Oii
 G2L["190"] = Instance.new("Decal", G2L["18f"]);
 G2L["190"]["ColorMap"] = [[rbxassetid://105537851469766]];
@@ -4279,16 +5904,28 @@ G2L["190"]["Name"] = [[Oii]];
 G2L["190"]["Texture"] = [[rbxassetid://105537851469766]];
 
 
+
+UpdateBuildHint(400, TotalInstances, [[Decal | Oii]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src
 G2L["191"] = Instance.new("Folder", G2L["1"]);
 G2L["191"]["IconTint"] = Color3.fromRGB(0, 17, 255);
 G2L["191"]["Name"] = [[csls-src]];
 
 
+
+UpdateBuildHint(401, TotalInstances, [[Folder | csls-src]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.notify-center-lscs
 G2L["192"] = Instance.new("ModuleScript", G2L["191"]);
 G2L["192"]["Name"] = [[notify-center-lscs]];
 
+
+
+UpdateBuildHint(402, TotalInstances, [[ModuleScript | notify-center-lscs]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.notify-center-lscs.normal
 G2L["193"] = Instance.new("Sound", G2L["192"]);
@@ -4297,12 +5934,20 @@ G2L["193"]["SoundId"] = [[rbxassetid://102291586336879]];
 G2L["193"]["Volume"] = 1;
 
 
+
+UpdateBuildHint(403, TotalInstances, [[Sound | normal]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.notify-center-lscs.warn
 G2L["194"] = Instance.new("Sound", G2L["192"]);
 G2L["194"]["Name"] = [[warn]];
 G2L["194"]["SoundId"] = [[rbxassetid://4026367629]];
 G2L["194"]["Volume"] = 1;
 
+
+
+UpdateBuildHint(404, TotalInstances, [[Sound | warn]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.notify-center-lscs.error
 G2L["195"] = Instance.new("Sound", G2L["192"]);
@@ -4311,10 +5956,18 @@ G2L["195"]["SoundId"] = [[rbxassetid://125476803752909]];
 G2L["195"]["Volume"] = 2;
 
 
+
+UpdateBuildHint(405, TotalInstances, [[Sound | error]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.main-onexec
 G2L["196"] = Instance.new("LocalScript", G2L["191"]);
 G2L["196"]["Name"] = [[main-onexec]];
 
+
+
+UpdateBuildHint(406, TotalInstances, [[LocalScript | main-onexec]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.main-onexec.Windows Media Center StartUP (XP) 
 G2L["197"] = Instance.new("Sound", G2L["196"]);
@@ -4322,6 +5975,10 @@ G2L["197"]["Name"] = [[Windows Media Center StartUP (XP) ]];
 G2L["197"]["SoundId"] = [[rbxassetid://138727804701881]];
 G2L["197"]["Volume"] = 10;
 
+
+
+UpdateBuildHint(407, TotalInstances, [[Sound | Windows Media Center StartUP (XP) ]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.main-onexec.Electric bird humming
 G2L["198"] = Instance.new("Sound", G2L["196"]);
@@ -4332,16 +5989,28 @@ G2L["198"]["TimePosition"] = 0.1;
 G2L["198"]["Volume"] = 1;
 
 
+
+UpdateBuildHint(408, TotalInstances, [[Sound | Electric bird humming]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.p1-ls
 G2L["199"] = Instance.new("Folder", G2L["191"]);
 G2L["199"]["IconTint"] = Color3.fromRGB(255, 0, 4);
 G2L["199"]["Name"] = [[p1-ls]];
 
 
+
+UpdateBuildHint(409, TotalInstances, [[Folder | p1-ls]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.p1-ls.main-ls
 G2L["19a"] = Instance.new("LocalScript", G2L["199"]);
 G2L["19a"]["Name"] = [[main-ls]];
 
+
+
+UpdateBuildHint(410, TotalInstances, [[LocalScript | main-ls]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.p1-ls.main-ls.Tick
 G2L["19b"] = Instance.new("Sound", G2L["19a"]);
@@ -4350,6 +6019,10 @@ G2L["19b"]["RollOffMode"] = Enum.RollOffMode.InverseTapered;
 G2L["19b"]["SoundId"] = [[rbxassetid://139692748155280]];
 G2L["19b"]["Volume"] = 1;
 
+
+
+UpdateBuildHint(411, TotalInstances, [[Sound | Tick]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.p1-ls.main-ls.Bip
 G2L["19c"] = Instance.new("Sound", G2L["19a"]);
@@ -4360,6 +6033,10 @@ G2L["19c"]["SoundId"] = [[rbxassetid://107936066180337]];
 G2L["19c"]["Volume"] = 0.015;
 
 
+
+UpdateBuildHint(412, TotalInstances, [[Sound | Bip]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.p1-ls.main-ls.Page
 G2L["19d"] = Instance.new("Sound", G2L["19a"]);
 G2L["19d"]["Name"] = [[Page]];
@@ -4368,15 +6045,27 @@ G2L["19d"]["SoundId"] = [[rbxassetid://131218019674138]];
 G2L["19d"]["Volume"] = 2;
 
 
+
+UpdateBuildHint(413, TotalInstances, [[Sound | Page]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.p1-ls.GDAAAA-AI
 G2L["19e"] = Instance.new("ModuleScript", G2L["199"]);
 G2L["19e"]["Name"] = [[GDAAAA-AI]];
 
 
+
+UpdateBuildHint(414, TotalInstances, [[ModuleScript | GDAAAA-AI]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.p1-ls.GDAAAA-AI.luau-mapping
 G2L["19f"] = Instance.new("ModuleScript", G2L["19e"]);
 G2L["19f"]["Name"] = [[luau-mapping]];
 
+
+
+UpdateBuildHint(415, TotalInstances, [[ModuleScript | luau-mapping]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.li-pl
 G2L["1a0"] = Instance.new("Folder", G2L["191"]);
@@ -4384,15 +6073,27 @@ G2L["1a0"]["IconTint"] = Color3.fromRGB(0, 255, 115);
 G2L["1a0"]["Name"] = [[li-pl]];
 
 
+
+UpdateBuildHint(416, TotalInstances, [[Folder | li-pl]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.li-pl.LAST_VERSION_OF_SCRIPT
 G2L["1a1"] = Instance.new("StringValue", G2L["1a0"]);
 G2L["1a1"]["Name"] = [[LAST_VERSION_OF_SCRIPT]];
 
 
+
+UpdateBuildHint(417, TotalInstances, [[StringValue | LAST_VERSION_OF_SCRIPT]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.li-pl.LAST_MESSAGE_FROM_OWNER
 G2L["1a2"] = Instance.new("StringValue", G2L["1a0"]);
 G2L["1a2"]["Name"] = [[LAST_MESSAGE_FROM_OWNER]];
 
+
+
+UpdateBuildHint(418, TotalInstances, [[StringValue | LAST_MESSAGE_FROM_OWNER]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.p2-ls
 G2L["1a3"] = Instance.new("Folder", G2L["191"]);
@@ -4400,10 +6101,18 @@ G2L["1a3"]["IconTint"] = Color3.fromRGB(255, 0, 4);
 G2L["1a3"]["Name"] = [[p2-ls]];
 
 
+
+UpdateBuildHint(419, TotalInstances, [[Folder | p2-ls]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.p2-ls.main-ls
 G2L["1a4"] = Instance.new("LocalScript", G2L["1a3"]);
 G2L["1a4"]["Name"] = [[main-ls]];
 
+
+
+UpdateBuildHint(420, TotalInstances, [[LocalScript | main-ls]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.p2-ls.main-ls.Tick
 G2L["1a5"] = Instance.new("Sound", G2L["1a4"]);
@@ -4412,6 +6121,10 @@ G2L["1a5"]["RollOffMode"] = Enum.RollOffMode.InverseTapered;
 G2L["1a5"]["SoundId"] = [[rbxassetid://139692748155280]];
 G2L["1a5"]["Volume"] = 1;
 
+
+
+UpdateBuildHint(421, TotalInstances, [[Sound | Tick]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.csls-src.p2-ls.main-ls.Bip
 G2L["1a6"] = Instance.new("Sound", G2L["1a4"]);
@@ -4422,15 +6135,27 @@ G2L["1a6"]["SoundId"] = [[rbxassetid://107936066180337]];
 G2L["1a6"]["Volume"] = 0.015;
 
 
+
+UpdateBuildHint(422, TotalInstances, [[Sound | Bip]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.p2-ls.gdib-cheat-api
 G2L["1a7"] = Instance.new("ModuleScript", G2L["1a3"]);
 G2L["1a7"]["Name"] = [[gdib-cheat-api]];
 
 
+
+UpdateBuildHint(423, TotalInstances, [[ModuleScript | gdib-cheat-api]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.csls-src.p2-ls.gdib-cheat-api.luau-mapping
 G2L["1a8"] = Instance.new("ModuleScript", G2L["1a7"]);
 G2L["1a8"]["Name"] = [[luau-mapping]];
 
+
+
+UpdateBuildHint(424, TotalInstances, [[ModuleScript | luau-mapping]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main
 G2L["1a9"] = Instance.new("Frame", G2L["1"]);
@@ -4442,6 +6167,10 @@ G2L["1a9"]["Position"] = UDim2.new(0, 362, 0, 194);
 G2L["1a9"]["Size"] = UDim2.new(0, 300, 0, 281);
 G2L["1a9"]["ZIndex"] = 53535;
 
+
+
+UpdateBuildHint(425, TotalInstances, [[Frame | intro-main]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1aa"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4457,12 +6186,20 @@ G2L["1aa"]["Rotation"] = -163;
 G2L["1aa"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(426, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1ab"] = Instance.new("Decal", G2L["1aa"]);
 G2L["1ab"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1ab"]["Name"] = [[White Fade]];
 G2L["1ab"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(427, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1ac"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4478,12 +6215,20 @@ G2L["1ac"]["Rotation"] = -163;
 G2L["1ac"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(428, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1ad"] = Instance.new("Decal", G2L["1ac"]);
 G2L["1ad"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1ad"]["Name"] = [[White Fade]];
 G2L["1ad"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(429, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel1
 G2L["1ae"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4500,12 +6245,20 @@ G2L["1ae"]["Rotation"] = -163;
 G2L["1ae"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(430, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel1.White Fade
 G2L["1af"] = Instance.new("Decal", G2L["1ae"]);
 G2L["1af"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1af"]["Name"] = [[White Fade]];
 G2L["1af"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(431, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1b0"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4521,12 +6274,20 @@ G2L["1b0"]["Rotation"] = -163;
 G2L["1b0"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(432, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1b1"] = Instance.new("Decal", G2L["1b0"]);
 G2L["1b1"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1b1"]["Name"] = [[White Fade]];
 G2L["1b1"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(433, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1b2"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4542,12 +6303,20 @@ G2L["1b2"]["Rotation"] = -163;
 G2L["1b2"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(434, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1b3"] = Instance.new("Decal", G2L["1b2"]);
 G2L["1b3"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1b3"]["Name"] = [[White Fade]];
 G2L["1b3"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(435, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel1
 G2L["1b4"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4564,12 +6333,20 @@ G2L["1b4"]["Rotation"] = -163;
 G2L["1b4"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(436, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel1.White Fade
 G2L["1b5"] = Instance.new("Decal", G2L["1b4"]);
 G2L["1b5"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1b5"]["Name"] = [[White Fade]];
 G2L["1b5"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(437, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1b6"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4585,12 +6362,20 @@ G2L["1b6"]["Rotation"] = -163;
 G2L["1b6"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(438, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1b7"] = Instance.new("Decal", G2L["1b6"]);
 G2L["1b7"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1b7"]["Name"] = [[White Fade]];
 G2L["1b7"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(439, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel1
 G2L["1b8"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4607,12 +6392,20 @@ G2L["1b8"]["Rotation"] = -163;
 G2L["1b8"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(440, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel1.White Fade
 G2L["1b9"] = Instance.new("Decal", G2L["1b8"]);
 G2L["1b9"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1b9"]["Name"] = [[White Fade]];
 G2L["1b9"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(441, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1ba"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -4628,6 +6421,10 @@ G2L["1ba"]["Rotation"] = -163;
 G2L["1ba"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(442, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1bb"] = Instance.new("Decal", G2L["1ba"]);
 G2L["1bb"]["ColorMap"] = [[rbxassetid://10566696606]];
@@ -4635,10 +6432,18 @@ G2L["1bb"]["Name"] = [[White Fade]];
 G2L["1bb"]["Texture"] = [[rbxassetid://10566696606]];
 
 
+
+UpdateBuildHint(443, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder
 G2L["1bc"] = Instance.new("Folder", G2L["1a9"]);
 
 
+
+
+UpdateBuildHint(444, TotalInstances, [[Folder | Folder]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1bd"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4654,12 +6459,20 @@ G2L["1bd"]["Rotation"] = -163;
 G2L["1bd"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(445, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1be"] = Instance.new("Decal", G2L["1bd"]);
 G2L["1be"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1be"]["Name"] = [[White Fade]];
 G2L["1be"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(446, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1
 G2L["1bf"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4676,12 +6489,20 @@ G2L["1bf"]["Rotation"] = -163;
 G2L["1bf"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(447, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1.White Fade
 G2L["1c0"] = Instance.new("Decal", G2L["1bf"]);
 G2L["1c0"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1c0"]["Name"] = [[White Fade]];
 G2L["1c0"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(448, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1c1"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4697,12 +6518,20 @@ G2L["1c1"]["Rotation"] = -163;
 G2L["1c1"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(449, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1c2"] = Instance.new("Decal", G2L["1c1"]);
 G2L["1c2"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1c2"]["Name"] = [[White Fade]];
 G2L["1c2"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(450, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1c3"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4718,12 +6547,20 @@ G2L["1c3"]["Rotation"] = -163;
 G2L["1c3"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(451, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1c4"] = Instance.new("Decal", G2L["1c3"]);
 G2L["1c4"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1c4"]["Name"] = [[White Fade]];
 G2L["1c4"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(452, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1c5"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4739,12 +6576,20 @@ G2L["1c5"]["Rotation"] = -163;
 G2L["1c5"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(453, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1c6"] = Instance.new("Decal", G2L["1c5"]);
 G2L["1c6"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1c6"]["Name"] = [[White Fade]];
 G2L["1c6"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(454, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1
 G2L["1c7"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4761,12 +6606,20 @@ G2L["1c7"]["Rotation"] = -163;
 G2L["1c7"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(455, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1.White Fade
 G2L["1c8"] = Instance.new("Decal", G2L["1c7"]);
 G2L["1c8"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1c8"]["Name"] = [[White Fade]];
 G2L["1c8"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(456, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1c9"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4782,12 +6635,20 @@ G2L["1c9"]["Rotation"] = -163;
 G2L["1c9"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(457, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1ca"] = Instance.new("Decal", G2L["1c9"]);
 G2L["1ca"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1ca"]["Name"] = [[White Fade]];
 G2L["1ca"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(458, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1
 G2L["1cb"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4804,12 +6665,20 @@ G2L["1cb"]["Rotation"] = -163;
 G2L["1cb"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(459, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1.White Fade
 G2L["1cc"] = Instance.new("Decal", G2L["1cb"]);
 G2L["1cc"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1cc"]["Name"] = [[White Fade]];
 G2L["1cc"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(460, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1cd"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4825,12 +6694,20 @@ G2L["1cd"]["Rotation"] = -163;
 G2L["1cd"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(461, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1ce"] = Instance.new("Decal", G2L["1cd"]);
 G2L["1ce"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1ce"]["Name"] = [[White Fade]];
 G2L["1ce"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(462, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1cf"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4846,12 +6723,20 @@ G2L["1cf"]["Rotation"] = -163;
 G2L["1cf"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(463, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1d0"] = Instance.new("Decal", G2L["1cf"]);
 G2L["1d0"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1d0"]["Name"] = [[White Fade]];
 G2L["1d0"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(464, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1
 G2L["1d1"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4868,12 +6753,20 @@ G2L["1d1"]["Rotation"] = -163;
 G2L["1d1"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(465, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1.White Fade
 G2L["1d2"] = Instance.new("Decal", G2L["1d1"]);
 G2L["1d2"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1d2"]["Name"] = [[White Fade]];
 G2L["1d2"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(466, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1d3"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4889,12 +6782,20 @@ G2L["1d3"]["Rotation"] = -163;
 G2L["1d3"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(467, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1d4"] = Instance.new("Decal", G2L["1d3"]);
 G2L["1d4"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1d4"]["Name"] = [[White Fade]];
 G2L["1d4"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(468, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1d5"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4910,12 +6811,20 @@ G2L["1d5"]["Rotation"] = -163;
 G2L["1d5"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(469, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1d6"] = Instance.new("Decal", G2L["1d5"]);
 G2L["1d6"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1d6"]["Name"] = [[White Fade]];
 G2L["1d6"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(470, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1d7"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4931,12 +6840,20 @@ G2L["1d7"]["Rotation"] = -163;
 G2L["1d7"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(471, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1d8"] = Instance.new("Decal", G2L["1d7"]);
 G2L["1d8"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1d8"]["Name"] = [[White Fade]];
 G2L["1d8"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(472, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1
 G2L["1d9"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4953,12 +6870,20 @@ G2L["1d9"]["Rotation"] = -163;
 G2L["1d9"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(473, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1.White Fade
 G2L["1da"] = Instance.new("Decal", G2L["1d9"]);
 G2L["1da"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1da"]["Name"] = [[White Fade]];
 G2L["1da"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(474, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1db"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4974,12 +6899,20 @@ G2L["1db"]["Rotation"] = -163;
 G2L["1db"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(475, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1dc"] = Instance.new("Decal", G2L["1db"]);
 G2L["1dc"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1dc"]["Name"] = [[White Fade]];
 G2L["1dc"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(476, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1
 G2L["1dd"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -4996,12 +6929,20 @@ G2L["1dd"]["Rotation"] = -163;
 G2L["1dd"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(477, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel1.White Fade
 G2L["1de"] = Instance.new("Decal", G2L["1dd"]);
 G2L["1de"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1de"]["Name"] = [[White Fade]];
 G2L["1de"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(478, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel
 G2L["1df"] = Instance.new("ImageLabel", G2L["1bc"]);
@@ -5017,12 +6958,20 @@ G2L["1df"]["Rotation"] = -163;
 G2L["1df"]["Size"] = UDim2.new(0.37962, 0, 1.21464, 0);
 
 
+
+UpdateBuildHint(479, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Folder.ImageLabel.White Fade
 G2L["1e0"] = Instance.new("Decal", G2L["1df"]);
 G2L["1e0"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1e0"]["Name"] = [[White Fade]];
 G2L["1e0"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(480, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.TextLabel
 G2L["1e1"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5041,17 +6990,29 @@ G2L["1e1"]["TextWrapped"] = true;
 G2L["1e1"]["Visible"] = false;
 
 
+
+UpdateBuildHint(481, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.TextLabel.UIGradient
 G2L["1e2"] = Instance.new("UIGradient", G2L["1e1"]);
 G2L["1e2"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["1e2"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(482, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.TextLabel.UIStroke
 G2L["1e3"] = Instance.new("UIStroke", G2L["1e1"]);
 G2L["1e3"]["Thickness"] = 4;
 G2L["1e3"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(483, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.TextLabel
 G2L["1e4"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5072,6 +7033,10 @@ G2L["1e4"]["TextSize"] = 14;
 G2L["1e4"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(484, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Frame
 G2L["1e5"] = Instance.new("Frame", G2L["1a9"]);
 G2L["1e5"]["BackgroundColor3"] = Color3.fromRGB(0, 0, 0);
@@ -5081,20 +7046,36 @@ G2L["1e5"]["Position"] = UDim2.new(0.02333, 0, 0.91103, 0);
 G2L["1e5"]["Size"] = UDim2.new(0, 285, 0, 16);
 
 
+
+UpdateBuildHint(485, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Frame.UIStroke
 G2L["1e6"] = Instance.new("UIStroke", G2L["1e5"]);
 G2L["1e6"]["Color"] = Color3.fromRGB(255, 255, 255);
 
+
+
+UpdateBuildHint(486, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Frame.UIStroke.UIGradient
 G2L["1e7"] = Instance.new("UIGradient", G2L["1e6"]);
 G2L["1e7"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(0, 39, 1)), ColorSequenceKeypoint.new(0.500, Color3.fromRGB(0, 255, 81)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 39, 1))};
 
 
+
+UpdateBuildHint(487, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Frame.UICorner
 G2L["1e8"] = Instance.new("UICorner", G2L["1e5"]);
 G2L["1e8"]["CornerRadius"] = UDim.new(0, 10);
 
+
+
+UpdateBuildHint(488, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Frame.loadingslider
 G2L["1e9"] = Instance.new("Frame", G2L["1e5"]);
@@ -5105,16 +7086,28 @@ G2L["1e9"]["Name"] = [[loadingslider]];
 G2L["1e9"]["Size"] = UDim2.new(0, 10, 0, 16);
 
 
+
+UpdateBuildHint(489, TotalInstances, [[Frame | loadingslider]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.Frame.loadingslider.UICorner
 G2L["1ea"] = Instance.new("UICorner", G2L["1e9"]);
 G2L["1ea"]["CornerRadius"] = UDim.new(0, 10);
 
+
+
+UpdateBuildHint(490, TotalInstances, [[UICorner | UICorner]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Frame.loadingslider.UIGradient
 G2L["1eb"] = Instance.new("UIGradient", G2L["1e9"]);
 G2L["1eb"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(10, 98, 0)), ColorSequenceKeypoint.new(0.099, Color3.fromRGB(6, 54, 0)), ColorSequenceKeypoint.new(0.348, Color3.fromRGB(10, 98, 0)), ColorSequenceKeypoint.new(0.716, Color3.fromRGB(10, 103, 5)), ColorSequenceKeypoint.new(0.933, Color3.fromRGB(17, 146, 0)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(25, 198, 54))};
 G2L["1eb"]["Rotation"] = 8;
 
+
+
+UpdateBuildHint(491, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.Frame.loadingslider.ignoreme
 G2L["1ec"] = Instance.new("ImageLabel", G2L["1e9"]);
@@ -5131,6 +7124,10 @@ G2L["1ec"]["Position"] = UDim2.new(0.9335, 0, 0.44046, 0);
 G2L["1ec"]["Size"] = UDim2.new(0, 100, 0, 100);
 G2L["1ec"]["ZIndex"] = 51515;
 
+
+
+UpdateBuildHint(492, TotalInstances, [[ImageLabel | ignoreme]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.TextLabel
 G2L["1ed"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5149,11 +7146,19 @@ G2L["1ed"]["TextTransparency"] = 0.8;
 G2L["1ed"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(493, TotalInstances, [[TextLabel | TextLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.TextLabel.UIGradient
 G2L["1ee"] = Instance.new("UIGradient", G2L["1ed"]);
 G2L["1ee"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["1ee"]["Rotation"] = 90;
 
+
+
+UpdateBuildHint(494, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1ef"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5169,12 +7174,20 @@ G2L["1ef"]["Rotation"] = -163;
 G2L["1ef"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(495, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1f0"] = Instance.new("Decal", G2L["1ef"]);
 G2L["1f0"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1f0"]["Name"] = [[White Fade]];
 G2L["1f0"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(496, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1f1"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5190,12 +7203,20 @@ G2L["1f1"]["Rotation"] = -163;
 G2L["1f1"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(497, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1f2"] = Instance.new("Decal", G2L["1f1"]);
 G2L["1f2"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1f2"]["Name"] = [[White Fade]];
 G2L["1f2"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(498, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel1
 G2L["1f3"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5212,12 +7233,20 @@ G2L["1f3"]["Rotation"] = -163;
 G2L["1f3"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(499, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel1.White Fade
 G2L["1f4"] = Instance.new("Decal", G2L["1f3"]);
 G2L["1f4"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1f4"]["Name"] = [[White Fade]];
 G2L["1f4"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(500, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1f5"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5233,12 +7262,20 @@ G2L["1f5"]["Rotation"] = -163;
 G2L["1f5"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(501, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1f6"] = Instance.new("Decal", G2L["1f5"]);
 G2L["1f6"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1f6"]["Name"] = [[White Fade]];
 G2L["1f6"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(502, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1f7"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5254,12 +7291,20 @@ G2L["1f7"]["Rotation"] = -163;
 G2L["1f7"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(503, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1f8"] = Instance.new("Decal", G2L["1f7"]);
 G2L["1f8"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1f8"]["Name"] = [[White Fade]];
 G2L["1f8"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(504, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel1
 G2L["1f9"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5276,12 +7321,20 @@ G2L["1f9"]["Rotation"] = -163;
 G2L["1f9"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(505, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel1.White Fade
 G2L["1fa"] = Instance.new("Decal", G2L["1f9"]);
 G2L["1fa"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1fa"]["Name"] = [[White Fade]];
 G2L["1fa"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(506, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1fb"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5297,12 +7350,20 @@ G2L["1fb"]["Rotation"] = -163;
 G2L["1fb"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(507, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["1fc"] = Instance.new("Decal", G2L["1fb"]);
 G2L["1fc"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1fc"]["Name"] = [[White Fade]];
 G2L["1fc"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(508, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel1
 G2L["1fd"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5319,12 +7380,20 @@ G2L["1fd"]["Rotation"] = -163;
 G2L["1fd"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(509, TotalInstances, [[ImageLabel | ImageLabel1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel1.White Fade
 G2L["1fe"] = Instance.new("Decal", G2L["1fd"]);
 G2L["1fe"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["1fe"]["Name"] = [[White Fade]];
 G2L["1fe"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(510, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.ImageLabel
 G2L["1ff"] = Instance.new("ImageLabel", G2L["1a9"]);
@@ -5340,12 +7409,20 @@ G2L["1ff"]["Rotation"] = -163;
 G2L["1ff"]["Size"] = UDim2.new(0.20333, 0, 0.64057, 0);
 
 
+
+UpdateBuildHint(511, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.ImageLabel.White Fade
 G2L["200"] = Instance.new("Decal", G2L["1ff"]);
 G2L["200"]["ColorMap"] = [[rbxassetid://10566696606]];
 G2L["200"]["Name"] = [[White Fade]];
 G2L["200"]["Texture"] = [[rbxassetid://10566696606]];
 
+
+
+UpdateBuildHint(512, TotalInstances, [[Decal | White Fade]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["201"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5364,17 +7441,29 @@ G2L["201"]["TextSize"] = 14;
 G2L["201"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(513, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["202"] = Instance.new("UIGradient", G2L["201"]);
 G2L["202"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["202"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(514, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["203"] = Instance.new("UIStroke", G2L["201"]);
 G2L["203"]["Thickness"] = 4;
 G2L["203"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(515, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["204"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5393,17 +7482,29 @@ G2L["204"]["TextSize"] = 14;
 G2L["204"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(516, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["205"] = Instance.new("UIGradient", G2L["204"]);
 G2L["205"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["205"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(517, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["206"] = Instance.new("UIStroke", G2L["204"]);
 G2L["206"]["Thickness"] = 4;
 G2L["206"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(518, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["207"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5422,17 +7523,29 @@ G2L["207"]["TextSize"] = 14;
 G2L["207"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(519, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["208"] = Instance.new("UIGradient", G2L["207"]);
 G2L["208"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["208"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(520, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["209"] = Instance.new("UIStroke", G2L["207"]);
 G2L["209"]["Thickness"] = 4;
 G2L["209"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(521, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["20a"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5451,17 +7564,29 @@ G2L["20a"]["TextSize"] = 14;
 G2L["20a"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(522, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["20b"] = Instance.new("UIGradient", G2L["20a"]);
 G2L["20b"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["20b"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(523, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["20c"] = Instance.new("UIStroke", G2L["20a"]);
 G2L["20c"]["Thickness"] = 4;
 G2L["20c"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(524, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["20d"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5480,17 +7605,29 @@ G2L["20d"]["TextSize"] = 14;
 G2L["20d"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(525, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["20e"] = Instance.new("UIGradient", G2L["20d"]);
 G2L["20e"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["20e"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(526, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["20f"] = Instance.new("UIStroke", G2L["20d"]);
 G2L["20f"]["Thickness"] = 4;
 G2L["20f"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(527, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["210"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5509,17 +7646,29 @@ G2L["210"]["TextSize"] = 14;
 G2L["210"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(528, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["211"] = Instance.new("UIGradient", G2L["210"]);
 G2L["211"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["211"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(529, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["212"] = Instance.new("UIStroke", G2L["210"]);
 G2L["212"]["Thickness"] = 4;
 G2L["212"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(530, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["213"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5538,17 +7687,29 @@ G2L["213"]["TextSize"] = 14;
 G2L["213"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(531, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["214"] = Instance.new("UIGradient", G2L["213"]);
 G2L["214"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["214"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(532, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["215"] = Instance.new("UIStroke", G2L["213"]);
 G2L["215"]["Thickness"] = 4;
 G2L["215"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(533, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["216"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5567,17 +7728,29 @@ G2L["216"]["TextSize"] = 14;
 G2L["216"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(534, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["217"] = Instance.new("UIGradient", G2L["216"]);
 G2L["217"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["217"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(535, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["218"] = Instance.new("UIStroke", G2L["216"]);
 G2L["218"]["Thickness"] = 4;
 G2L["218"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(536, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["219"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5596,17 +7769,29 @@ G2L["219"]["TextSize"] = 14;
 G2L["219"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(537, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["21a"] = Instance.new("UIGradient", G2L["219"]);
 G2L["21a"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["21a"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(538, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["21b"] = Instance.new("UIStroke", G2L["219"]);
 G2L["21b"]["Thickness"] = 4;
 G2L["21b"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(539, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["21c"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5625,17 +7810,29 @@ G2L["21c"]["TextSize"] = 14;
 G2L["21c"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(540, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["21d"] = Instance.new("UIGradient", G2L["21c"]);
 G2L["21d"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["21d"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(541, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["21e"] = Instance.new("UIStroke", G2L["21c"]);
 G2L["21e"]["Thickness"] = 4;
 G2L["21e"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(542, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["21f"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5654,17 +7851,29 @@ G2L["21f"]["TextSize"] = 14;
 G2L["21f"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(543, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["220"] = Instance.new("UIGradient", G2L["21f"]);
 G2L["220"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["220"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(544, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["221"] = Instance.new("UIStroke", G2L["21f"]);
 G2L["221"]["Thickness"] = 4;
 G2L["221"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(545, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["222"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5683,17 +7892,29 @@ G2L["222"]["TextSize"] = 14;
 G2L["222"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(546, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["223"] = Instance.new("UIGradient", G2L["222"]);
 G2L["223"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["223"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(547, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["224"] = Instance.new("UIStroke", G2L["222"]);
 G2L["224"]["Thickness"] = 4;
 G2L["224"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(548, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.letter
 G2L["225"] = Instance.new("TextLabel", G2L["1a9"]);
@@ -5712,17 +7933,29 @@ G2L["225"]["TextSize"] = 14;
 G2L["225"]["TextWrapped"] = true;
 
 
+
+UpdateBuildHint(549, TotalInstances, [[TextLabel | letter]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIGradient
 G2L["226"] = Instance.new("UIGradient", G2L["225"]);
 G2L["226"]["Color"] = ColorSequence.new{ColorSequenceKeypoint.new(0.000, Color3.fromRGB(255, 255, 255)), ColorSequenceKeypoint.new(1.000, Color3.fromRGB(0, 0, 0))};
 G2L["226"]["Rotation"] = 90;
 
 
+
+UpdateBuildHint(550, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.intro-main.letter.UIStroke
 G2L["227"] = Instance.new("UIStroke", G2L["225"]);
 G2L["227"]["Thickness"] = 4;
 G2L["227"]["Transparency"] = 0.2;
 
+
+
+UpdateBuildHint(551, TotalInstances, [[UIStroke | UIStroke]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.intro-main.InitialFrame
 G2L["228"] = Instance.new("Frame", G2L["1a9"]);
@@ -5734,6 +7967,10 @@ G2L["228"]["Name"] = [[InitialFrame]];
 G2L["228"]["Size"] = UDim2.new(1, 0, 1, 0);
 G2L["228"]["Visible"] = false;
 
+
+
+UpdateBuildHint(552, TotalInstances, [[Frame | InitialFrame]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.error-label
 G2L["229"] = Instance.new("TextLabel", G2L["1"]);
@@ -5752,6 +7989,10 @@ G2L["229"]["Visible"] = false;
 G2L["229"]["ZIndex"] = -1024;
 
 
+
+UpdateBuildHint(553, TotalInstances, [[TextLabel | error-label]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.spawn-deco
 G2L["22a"] = Instance.new("Frame", G2L["1"]);
 G2L["22a"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -5765,6 +8006,10 @@ G2L["22a"]["Visible"] = false;
 G2L["22a"]["ZIndex"] = -1024;
 
 
+
+UpdateBuildHint(554, TotalInstances, [[Frame | spawn-deco]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.spawn-deco.Frame
 G2L["22b"] = Instance.new("Frame", G2L["22a"]);
 G2L["22b"]["BackgroundColor3"] = Color3.fromRGB(49, 255, 80);
@@ -5775,11 +8020,19 @@ G2L["22b"]["Position"] = UDim2.new(0.42333, 0, -0.35125, 0);
 G2L["22b"]["Size"] = UDim2.new(0, 47, 0, 470);
 
 
+
+UpdateBuildHint(555, TotalInstances, [[Frame | Frame]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.spawn-deco.Frame.UIGradient
 G2L["22c"] = Instance.new("UIGradient", G2L["22b"]);
 G2L["22c"]["Rotation"] = 90;
 G2L["22c"]["Transparency"] = NumberSequence.new{NumberSequenceKeypoint.new(0.000, 0), NumberSequenceKeypoint.new(0.250, 1), NumberSequenceKeypoint.new(0.500, 1), NumberSequenceKeypoint.new(0.750, 1), NumberSequenceKeypoint.new(1.000, 0)};
 
+
+
+UpdateBuildHint(556, TotalInstances, [[UIGradient | UIGradient]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.spawn-deco.ImageLabel
 G2L["22d"] = Instance.new("ImageLabel", G2L["22a"]);
@@ -5795,6 +8048,10 @@ G2L["22d"]["Size"] = UDim2.new(0, 406, 0, 498);
 G2L["22d"]["Visible"] = false;
 
 
+
+UpdateBuildHint(557, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.spawn-deco.ImageLabel.ImageLabel
 G2L["22e"] = Instance.new("ImageLabel", G2L["22d"]);
 G2L["22e"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -5807,6 +8064,10 @@ G2L["22e"]["ImageTransparency"] = 0.6;
 G2L["22e"]["Position"] = UDim2.new(0.35535, 0, 0.36283, 0);
 G2L["22e"]["Size"] = UDim2.new(0, 129, 0, 136);
 
+
+
+UpdateBuildHint(558, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
 
 -- StarterGui.gdib-ui.spawn-deco.ImageLabel.ImageLabel
 G2L["22f"] = Instance.new("ImageLabel", G2L["22d"]);
@@ -5821,6 +8082,10 @@ G2L["22f"]["Size"] = UDim2.new(0, 71, 0, 67);
 G2L["22f"]["ZIndex"] = 2;
 
 
+
+UpdateBuildHint(559, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.spawn-deco.ImageLabel.ImageLabel
 G2L["230"] = Instance.new("ImageLabel", G2L["22d"]);
 G2L["230"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
@@ -5834,6 +8099,10 @@ G2L["230"]["Size"] = UDim2.new(0, 38, 0, 37);
 G2L["230"]["ZIndex"] = 2;
 
 
+
+UpdateBuildHint(560, TotalInstances, [[ImageLabel | ImageLabel]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.spawn-deco.Frame1
 G2L["231"] = Instance.new("Frame", G2L["22a"]);
 G2L["231"]["BackgroundColor3"] = Color3.fromRGB(24, 79, 0);
@@ -5845,6 +8114,10 @@ G2L["231"]["Rotation"] = -180;
 G2L["231"]["Size"] = UDim2.new(1, 0, 1, 0);
 
 
+
+UpdateBuildHint(561, TotalInstances, [[Frame | Frame1]])
+task.wait(0)
+
 -- StarterGui.gdib-ui.spawn-deco.Frame2
 G2L["232"] = Instance.new("Frame", G2L["22a"]);
 G2L["232"]["BackgroundColor3"] = Color3.fromRGB(24, 79, 0);
@@ -5855,6 +8128,32 @@ G2L["232"]["Name"] = [[Frame2]];
 G2L["232"]["Rotation"] = -180;
 G2L["232"]["Size"] = UDim2.new(1, 0, 1, 0);
 
+
+
+UpdateBuildHint(562, TotalInstances, [[Frame | Frame2]])
+task.wait(0)
+
+end
+
+local BuildSuccess, BuildError = xpcall(
+    BuildInstances,
+    debug.traceback
+)
+
+if not BuildSuccess then
+    FinishBuild()
+    warn("[G2L] GUI construction failed:\n" .. tostring(BuildError))
+    error(BuildError)
+end
+
+UpdateBuildHint(
+    TotalInstances,
+    TotalInstances,
+    "Resolving references..."
+)
+
+
+FinishBuild()
 
 -- Require G2L wrapper
 local G2L_REQUIRE = require;
